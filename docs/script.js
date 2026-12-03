@@ -640,4 +640,12 @@
 
     vipTicketBtn.addEventListener('click', enterWithTicket);
   }
+
+  document.addEventListener("DOMContentLoaded", () => {
+  vegaEmbed('#grafico-bandos', 'gráficos/grafico_discografias.json', { actions: false })
+    .catch(console.error);
+  
+  vegaEmbed('#grafico-cultura-popular', 'gráficos/dos_legados_del_britpop.json', { actions: false })
+    .catch(console.error);
+});
 })();
