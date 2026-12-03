@@ -1125,6 +1125,18 @@ a { color: inherit; }
 .wide-arrow--prev { left: 8px; }
 .wide-arrow--next { right: 8px; }
 
+/* ========================================= Estilos para el gráfico Altair ========================================= */
+#grafico-bandos {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+#vg-tooltip-element {
+  font-family: 'TuTipografia', sans-serif !important;
+}
+
 /* ================= 7. CHART PLATES ================= */
 .chart-plate {
   margin: 36px 36px;

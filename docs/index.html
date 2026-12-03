@@ -13,6 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 <body class="is-ticket-locked">
 
@@ -613,6 +616,13 @@
           <div class="reading-col">
             <p>Aunque Liam y Noel Gallagher lanzaron sus últimos discos entre 2022 y 2023, su relevancia volvió a cobrar vida tras su reunión en 2025. Entre lanzamientos esporádicos de álbumes recopilatorios y demos olvidados de los años 90s, los hermanos de Mánchester parecen vivir sustancialmente de lo que alguna vez fueron.</p>
           </div>
+
+          <div id="grafico-bandos"></div>
+
+          <script type="text/javascript">
+           vegaEmbed('#grafico-bandos', 'grafico_dicografias.json', { actions: false })
+              .catch(console.error);
+          </script>
 
           <div class="reading-col" style="margin-top:36px;">
             <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--yellow); margin:0 0 12px;">
