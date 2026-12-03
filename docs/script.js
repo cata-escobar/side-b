@@ -188,16 +188,45 @@
     if (img.dataset.flag === 'canada') {
       img.dataset.fallbackApplied = '1';
       img.src = makeFlagFallback('CAN', 'CANADÁ', '#FFFFFF', '#C02126', '#C02126');
+      return;
+    }
+
+    if (img.dataset.filmFallback) {
+      const parts = img.dataset.filmFallback.split('|');
+      const filmTitle = (parts[0] || 'PELÍCULA').toUpperCase();
+      const filmYear = parts[1] ? 'FOTOGRAMA · ' + parts[1] : 'ARCHIVO CINE SIDE-B';
+      img.dataset.fallbackApplied = '1';
+      img.src = makeCardBadgeFallback(filmTitle, filmYear, '#121318', '#FFE241');
+      return;
+    }
+
+    if (img.dataset.damonFallback === '1') {
+      img.dataset.fallbackApplied = '1';
+      img.src = makeCardBadgeFallback('GOD SAVE THE KING', 'DAMON ALBARN · LONDRES', '#C02126', '#FFE241');
+      return;
+    }
+
+    if (img.dataset.farewellFallback === '1') {
+      img.dataset.fallbackApplied = '1';
+      img.src = makeCardBadgeFallback('DAMON ALBARN', 'HASTA PRONTO · SIDE-B', '#FFE241', '#1E2165');
+      return;
+    }
+
+    if (img.dataset.fortniteFallback === '1') {
+      img.dataset.fallbackApplied = '1';
+      img.src = makeCardBadgeFallback('GORILLAZ × FORTNITE', 'VIDEOJUEGOS · ARCHIVO SIDE-B', '#1E2165', '#FFE241');
     }
   }
 
-  document.querySelectorAll('img').forEach((img) => {
-    if (img.id === 'camImg') return;
+  function bindImageFallback(img) {
+    if (!img || img.id === 'camImg') return;
     img.addEventListener('error', () => applyImageFallback(img));
     if (img.complete && img.naturalWidth === 0) {
       applyImageFallback(img);
     }
-  });
+  }
+
+  document.querySelectorAll('img').forEach(bindImageFallback);
 
   /* ---------------- 2. PROGRESO DE LECTURA Y NAVEGACIÓN ACTIVA ---------------- */
   const readProgress = document.getElementById('readProgress');
@@ -352,65 +381,22 @@
     if (c1Next) c1Next.addEventListener('click', () => stepCarousel(1));
   }
 
-  /* ---------------- 6. GRÁFICO SVG: CULTURA POPULAR (411 REGISTROS) ---------------- */
-  function renderPopChart1() {
-    const wrap = document.getElementById('popChartContainer');
-    if (!wrap) return;
-
-    const cats = [
-      { label: 'Series', albarn: 129, gallagher: 110 },
-      { label: 'Películas', albarn: 26, gallagher: 29 },
-      { label: 'Videojuegos', albarn: 86, gallagher: 31 }
-    ];
-
-    const W = 820;
-    const H = 310;
-    const padL = 56;
-    const padR = 24;
-    const padT = 26;
-    const padB = 46;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxVal = 140;
-    const yOf = (v) => padT + plotH - (v / maxVal) * plotH;
-    const ticks = [0, 20, 40, 60, 80, 100, 120, 140];
-    const groupW = plotW / cats.length;
-    const barW = 64;
-
-    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
-    svg += '<rect x="' + padL + '" y="' + padT + '" width="' + plotW + '" height="' + plotH + '" fill="#FAF9F6" stroke="#000" stroke-width="1.5"/>';
-
-    ticks.forEach((t) => {
-      const yy = yOf(t);
-      svg += '<line x1="' + padL + '" y1="' + yy + '" x2="' + (W - padR) + '" y2="' + yy + '" stroke="#9496A5" stroke-opacity="0.45" stroke-dasharray="' + (t === 0 ? '0' : '4 4') + '" stroke-width="' + (t === 0 ? 1.5 : 1) + '"/>';
-      svg += '<text x="' + (padL - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-family="Courier Prime, monospace" font-size="11" font-weight="700" fill="#121318">' + t + '</text>';
-    });
-
-    svg += '<text x="16" y="' + (padT + plotH / 2) + '" text-anchor="middle" transform="rotate(-90 16 ' + (padT + plotH / 2) + ')" font-family="Montserrat, sans-serif" font-size="11" font-weight="900" fill="#1E2165">NÚMERO DE APARICIONES</text>';
-
-    cats.forEach((cat, i) => {
-      const cx = padL + groupW * (i + 0.5);
-      const yAlb = yOf(cat.albarn);
-      const yGal = yOf(cat.gallagher);
-
-      svg += '<rect x="' + (cx - barW - 4) + '" y="' + yAlb + '" width="' + barW + '" height="' + (padT + plotH - yAlb) + '" fill="#FFE241" stroke="#000" stroke-width="2.2"/>';
-      svg += '<text x="' + (cx - barW / 2 - 4) + '" y="' + (yAlb - 6) + '" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="13" font-weight="900" fill="#000">' + cat.albarn + '</text>';
-
-      svg += '<rect x="' + (cx + 4) + '" y="' + yGal + '" width="' + barW + '" height="' + (padT + plotH - yGal) + '" fill="#1E2165" stroke="#000" stroke-width="2.2"/>';
-      svg += '<text x="' + (cx + barW / 2 + 4) + '" y="' + (yGal - 6) + '" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="13" font-weight="900" fill="#1E2165">' + cat.gallagher + '</text>';
-
-      svg += '<text x="' + cx + '" y="' + (padT + plotH + 24) + '" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="12" font-weight="900" fill="#121318">' + cat.label.toUpperCase() + '</text>';
-    });
-
-    svg += '</svg>';
-    wrap.innerHTML = svg;
-  }
-
-  renderPopChart1();
-
-  /* ---------------- 7. VINILO SONG 2 & PODIO DE PAÍSES ---------------- */
+  /* ---------------- 6. VINILO SONG 2 & PODIO DE PAÍSES ---------------- */
   const vinylShowcase = document.getElementById('vinylShowcase');
+  const song2Woohoo = document.getElementById('song2Woohoo');
   const podiumItems = document.querySelectorAll('.podium-item');
+
+  function revealSong2WithWoohoo() {
+    if (!vinylShowcase) return;
+    vinylShowcase.classList.add('is-revealed');
+    if (song2Woohoo && !song2Woohoo.dataset.shouted) {
+      song2Woohoo.dataset.shouted = '1';
+      song2Woohoo.classList.add('is-shouting');
+      window.setTimeout(() => {
+        song2Woohoo.classList.remove('is-shouting');
+      }, 1900);
+    }
+  }
 
   if ('IntersectionObserver' in window) {
     if (vinylShowcase) {
@@ -418,7 +404,7 @@
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              vinylShowcase.classList.add('is-revealed');
+              revealSong2WithWoohoo();
               vinylObserver.unobserve(vinylShowcase);
             }
           });
@@ -443,7 +429,7 @@
       podiumItems.forEach((item) => podiumObserver.observe(item));
     }
   } else {
-    if (vinylShowcase) vinylShowcase.classList.add('is-revealed');
+    revealSong2WithWoohoo();
     podiumItems.forEach((item) => item.classList.add('visible'));
   }
 
@@ -481,7 +467,7 @@
     updateRupturaOasis();
   }
 
-  /* ---------------- 9. VOTACIÓN FINAL LOCAL (1 VOTO POR NAVEGADOR) ---------------- */
+  /* ---------------- 9. VOTACIÓN FINAL LOCAL (1 VOTO POR APERTURA DE PÁGINA) ---------------- */
   const LOCAL_POLL_STATE_KEY = 'sideb_final_poll_v1';
   const LOCAL_VOTE_KEY = 'sideb_final_vote_v1';
 
@@ -492,15 +478,12 @@
         const parsed = JSON.parse(raw);
         const albarn = Number(parsed && parsed.counts && parsed.counts.albarn);
         const gallagher = Number(parsed && parsed.counts && parsed.counts.gallagher);
-        const userChoice = parsed && (parsed.userChoice === 'albarn' || parsed.userChoice === 'gallagher')
-          ? parsed.userChoice
-          : null;
         return {
           counts: {
             albarn: Number.isFinite(albarn) && albarn >= 0 ? Math.floor(albarn) : 0,
             gallagher: Number.isFinite(gallagher) && gallagher >= 0 ? Math.floor(gallagher) : 0
           },
-          userChoice: userChoice
+          userChoice: null
         };
       }
       const legacy = window.localStorage.getItem(LOCAL_VOTE_KEY);
@@ -510,7 +493,7 @@
             albarn: legacy === 'albarn' ? 1 : 0,
             gallagher: legacy === 'gallagher' ? 1 : 0
           },
-          userChoice: legacy
+          userChoice: null
         };
       }
     } catch (_) {
@@ -564,8 +547,8 @@
 
     if (pollStatusNote) {
       pollStatusNote.textContent = hasVoted
-        ? 'Tu voto definitivo quedó registrado por ' + pickedLabel + '. Solo se permite un voto por navegador.'
-        : 'Elige una opción arriba para emitir tu voto único y definitivo.';
+        ? 'Tu voto quedó registrado por ' + pickedLabel + '. Cada vez que abras la página puedes volver a votar.'
+        : 'Elige una opción arriba para emitir tu voto en esta visita.';
     }
 
     if (voteAlbarnBtn) {
@@ -579,6 +562,68 @@
     }
   }
 
+  const voteReactionStage = document.getElementById('voteReactionStage');
+  const voteReactionCard = document.getElementById('voteReactionCard');
+  const voteReactionImg = document.getElementById('voteReactionImg');
+  let voteReactionTimer = null;
+  let voteReactionCleanupTimer = null;
+
+  function hideVoteReaction() {
+    if (!voteReactionStage) return;
+    if (voteReactionTimer) {
+      window.clearTimeout(voteReactionTimer);
+      voteReactionTimer = null;
+    }
+    if (voteReactionCleanupTimer) {
+      window.clearTimeout(voteReactionCleanupTimer);
+      voteReactionCleanupTimer = null;
+    }
+    voteReactionStage.classList.remove('is-showing');
+    voteReactionStage.classList.add('is-leaving');
+    voteReactionCleanupTimer = window.setTimeout(() => {
+      voteReactionStage.classList.remove('is-leaving');
+      voteReactionStage.setAttribute('aria-hidden', 'true');
+      voteReactionCleanupTimer = null;
+    }, 380);
+  }
+
+  function showVoteReaction(choice) {
+    if (!voteReactionStage || !voteReactionCard || !voteReactionImg) return;
+    if (voteReactionTimer) {
+      window.clearTimeout(voteReactionTimer);
+      voteReactionTimer = null;
+    }
+    if (voteReactionCleanupTimer) {
+      window.clearTimeout(voteReactionCleanupTimer);
+      voteReactionCleanupTimer = null;
+    }
+
+    const isAlbarn = choice === 'albarn';
+    voteReactionImg.src = isAlbarn ? 'imágenes/vote_albarn.jpeg' : 'imágenes/vote_gallagher.jpeg';
+    voteReactionImg.alt = isAlbarn
+      ? 'Damon Albarn: Absolute Woohoo'
+      : 'Liam Gallagher: Absolute Supersonic';
+
+    voteReactionCard.classList.toggle('is-albarn', isAlbarn);
+    voteReactionCard.classList.toggle('is-gallagher', !isAlbarn);
+
+    voteReactionStage.classList.remove('is-leaving', 'is-showing');
+    voteReactionStage.setAttribute('aria-hidden', 'false');
+    void voteReactionStage.offsetWidth;
+
+    window.requestAnimationFrame(() => {
+      voteReactionStage.classList.add('is-showing');
+    });
+
+    voteReactionTimer = window.setTimeout(() => {
+      hideVoteReaction();
+    }, 2600);
+  }
+
+  if (voteReactionCard) {
+    voteReactionCard.addEventListener('click', hideVoteReaction);
+  }
+
   function submitVote(choice) {
     if (pollState.userChoice) return;
     pollState = {
@@ -589,12 +634,16 @@
       userChoice: choice
     };
     try {
-      window.localStorage.setItem(LOCAL_POLL_STATE_KEY, JSON.stringify(pollState));
+      window.localStorage.setItem(
+        LOCAL_POLL_STATE_KEY,
+        JSON.stringify({ counts: pollState.counts })
+      );
       window.localStorage.setItem(LOCAL_VOTE_KEY, choice);
     } catch (_) {
       /* Ignorar si el almacenamiento local no está disponible */
     }
     renderPoll();
+    showVoteReaction(choice);
   }
 
   if (voteAlbarnBtn) voteAlbarnBtn.addEventListener('click', () => submitVote('albarn'));
@@ -641,11 +690,440 @@
     vipTicketBtn.addEventListener('click', enterWithTicket);
   }
 
+  /* ---------------- 11. CARRUSEL ROLLO DE PELÍCULA 35 MM ---------------- */
+  const filmShowcase = document.getElementById('filmRollShowcase');
+  const filmTrack = document.getElementById('filmStripTrack');
+  const filmPrevBtn = document.getElementById('filmPrevBtn');
+  const filmNextBtn = document.getElementById('filmNextBtn');
+  const filmToggleBtn = document.getElementById('filmToggleBtn');
+  const filmDotsWrap = document.getElementById('filmDots');
+  const filmCounterEl = document.getElementById('filmCounter');
+
+  if (filmShowcase && filmTrack) {
+    const baseFrames = Array.from(filmTrack.querySelectorAll('.film-frame'));
+    const totalFrames = baseFrames.length;
+
+    if (totalFrames > 0) {
+      const cloneCount = Math.min(3, totalFrames);
+      for (let i = 0; i < cloneCount; i++) {
+        const clone = baseFrames[i].cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        const cloneImg = clone.querySelector('img');
+        if (cloneImg) {
+          cloneImg.dataset.fallbackApplied = '0';
+          bindImageFallback(cloneImg);
+        }
+        filmTrack.appendChild(clone);
+      }
+
+      const allFrames = Array.from(filmTrack.querySelectorAll('.film-frame'));
+      const reduceMotionQuery =
+        typeof window !== 'undefined' && window.matchMedia
+          ? window.matchMedia('(prefers-reduced-motion: reduce)')
+          : null;
+
+      let activeIdx = 0;
+      let isUserPaused = Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+      let isHoverPaused = false;
+      let isFocusPaused = false;
+      let isTransitioning = false;
+      let autoTimer = null;
+      let snapTimer = null;
+
+      const formatNum = (n) => (n < 10 ? '0' + n : String(n));
+
+      function getStepPx() {
+        if (allFrames.length >= 2) {
+          const diff = allFrames[1].offsetLeft - allFrames[0].offsetLeft;
+          if (diff > 0) return diff;
+        }
+        return allFrames[0] ? allFrames[0].offsetWidth + 16 : 294;
+      }
+
+      function updateMeta(logicalIdx) {
+        const normIdx = ((logicalIdx % totalFrames) + totalFrames) % totalFrames;
+        if (filmCounterEl) {
+          filmCounterEl.textContent = formatNum(normIdx + 1) + ' / ' + formatNum(totalFrames);
+        }
+        if (filmDotsWrap) {
+          Array.from(filmDotsWrap.children).forEach((dot, i) => {
+            const isActive = i === normIdx;
+            dot.classList.toggle('is-active', isActive);
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+          });
+        }
+      }
+
+      function applyTransform(idx, animate) {
+        if (!animate || (reduceMotionQuery && reduceMotionQuery.matches)) {
+          filmTrack.style.transition = 'none';
+        } else {
+          filmTrack.style.transition = '';
+        }
+        filmTrack.style.transform = 'translate3d(-' + idx * getStepPx() + 'px, 0, 0)';
+      }
+
+      function settleLoopIfNeeded() {
+        if (snapTimer) {
+          window.clearTimeout(snapTimer);
+          snapTimer = null;
+        }
+        if (activeIdx >= totalFrames) {
+          activeIdx = 0;
+          applyTransform(0, false);
+          void filmTrack.offsetWidth;
+          filmTrack.style.transition = '';
+        }
+        isTransitioning = false;
+      }
+
+      function moveTo(targetIdx) {
+        if (isTransitioning) {
+          settleLoopIfNeeded();
+        }
+
+        if (targetIdx < 0) {
+          activeIdx = totalFrames;
+          applyTransform(activeIdx, false);
+          void filmTrack.offsetWidth;
+          activeIdx = totalFrames - 1;
+          isTransitioning = true;
+          updateMeta(activeIdx);
+          applyTransform(activeIdx, true);
+          snapTimer = window.setTimeout(settleLoopIfNeeded, 720);
+          return;
+        }
+
+        activeIdx = targetIdx;
+        isTransitioning = !(reduceMotionQuery && reduceMotionQuery.matches);
+        updateMeta(activeIdx);
+        applyTransform(activeIdx, true);
+
+        if (!isTransitioning) {
+          settleLoopIfNeeded();
+        } else {
+          snapTimer = window.setTimeout(settleLoopIfNeeded, 720);
+        }
+      }
+
+      filmTrack.addEventListener('transitionend', (ev) => {
+        if (ev.target === filmTrack && ev.propertyName === 'transform') {
+          settleLoopIfNeeded();
+        }
+      });
+
+      if (filmDotsWrap) {
+        baseFrames.forEach((frame, i) => {
+          const titleEl = frame.querySelector('.film-frame-title');
+          const label = titleEl ? titleEl.textContent : 'Fotograma ' + (i + 1);
+          const dotBtn = document.createElement('button');
+          dotBtn.type = 'button';
+          dotBtn.className = 'film-dot-btn' + (i === 0 ? ' is-active' : '');
+          dotBtn.setAttribute('aria-label', 'Ir a ' + label);
+          dotBtn.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+          dotBtn.addEventListener('click', () => {
+            moveTo(i);
+            restartAuto();
+          });
+          filmDotsWrap.appendChild(dotBtn);
+        });
+      }
+
+      function syncToggleUi() {
+        if (!filmToggleBtn) return;
+        filmToggleBtn.setAttribute('aria-pressed', isUserPaused ? 'true' : 'false');
+        filmToggleBtn.textContent = isUserPaused ? '▶ Reanudar' : '❚❚ Pausar';
+        filmToggleBtn.setAttribute(
+          'aria-label',
+          isUserPaused ? 'Reanudar desplazamiento automático del rollo' : 'Pausar desplazamiento automático del rollo'
+        );
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          window.clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (isUserPaused || isHoverPaused || isFocusPaused) return;
+        if (reduceMotionQuery && reduceMotionQuery.matches) return;
+        autoTimer = window.setInterval(() => {
+          moveTo(activeIdx + 1);
+        }, 3800);
+      }
+
+      function restartAuto() {
+        stopAuto();
+        startAuto();
+      }
+
+      if (filmPrevBtn) {
+        filmPrevBtn.addEventListener('click', () => {
+          moveTo(activeIdx - 1);
+          restartAuto();
+        });
+      }
+
+      if (filmNextBtn) {
+        filmNextBtn.addEventListener('click', () => {
+          moveTo(activeIdx + 1);
+          restartAuto();
+        });
+      }
+
+      if (filmToggleBtn) {
+        filmToggleBtn.addEventListener('click', () => {
+          isUserPaused = !isUserPaused;
+          syncToggleUi();
+          if (isUserPaused) {
+            stopAuto();
+          } else {
+            startAuto();
+          }
+        });
+      }
+
+      filmShowcase.addEventListener('mouseenter', () => {
+        isHoverPaused = true;
+        stopAuto();
+      });
+
+      filmShowcase.addEventListener('mouseleave', () => {
+        isHoverPaused = false;
+        startAuto();
+      });
+
+      filmShowcase.addEventListener('focusin', () => {
+        isFocusPaused = true;
+        stopAuto();
+      });
+
+      filmShowcase.addEventListener('focusout', (ev) => {
+        if (!filmShowcase.contains(ev.relatedTarget)) {
+          isFocusPaused = false;
+          startAuto();
+        }
+      });
+
+      window.addEventListener(
+        'resize',
+        () => {
+          const normIdx = ((activeIdx % totalFrames) + totalFrames) % totalFrames;
+          activeIdx = normIdx;
+          applyTransform(activeIdx, false);
+          void filmTrack.offsetWidth;
+          filmTrack.style.transition = '';
+        },
+        { passive: true }
+      );
+
+      updateMeta(0);
+      applyTransform(0, false);
+      syncToggleUi();
+      startAuto();
+    }
+  }
+
+  /* ---------------- 11. CORONACIÓN DAMON ALBARN + CONFETI REINO UNIDO ---------------- */
+  const damonCrownStage = document.getElementById('damonCrownStage');
+  const damonConfettiCanvas = document.getElementById('damonConfettiCanvas');
+
+  let confettiRafId = null;
+  let confettiSecondWaveTimer = null;
+  let confettiFirstWaveTimer = null;
+
+  function launchLondonDoubleConfetti(canvasEl) {
+    if (!canvasEl) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const ctx = canvasEl.getContext('2d');
+    if (!ctx) return;
+
+    if (confettiRafId) {
+      window.cancelAnimationFrame(confettiRafId);
+      confettiRafId = null;
+    }
+    if (confettiFirstWaveTimer) {
+      window.clearTimeout(confettiFirstWaveTimer);
+      confettiFirstWaveTimer = null;
+    }
+    if (confettiSecondWaveTimer) {
+      window.clearTimeout(confettiSecondWaveTimer);
+      confettiSecondWaveTimer = null;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = canvasEl.clientWidth || 840;
+    const height = canvasEl.clientHeight || 560;
+    canvasEl.width = Math.round(width * dpr);
+    canvasEl.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const ukColors = [
+      { fill: '#FFFFFF', stroke: 'rgba(1, 33, 105, 0.28)' },
+      { fill: '#012169', stroke: 'rgba(255, 255, 255, 0.42)' },
+      { fill: '#1E2165', stroke: 'rgba(255, 255, 255, 0.35)' },
+      { fill: '#CF142B', stroke: 'rgba(255, 255, 255, 0.8)' },
+      { fill: '#E11D2E', stroke: 'rgba(0, 0, 0, 0.38)' }
+    ];
+
+    const particles = [];
+
+    function addCannonWave(originXRatio, originYRatio, spreadRad, baseAngle, count, speedMin, speedMax) {
+      const ox = width * originXRatio;
+      const oy = height * originYRatio;
+      for (let i = 0; i < count; i++) {
+        const angle = baseAngle + (Math.random() - 0.5) * spreadRad;
+        const speed = speedMin + Math.random() * (speedMax - speedMin);
+        const swatch = ukColors[i % ukColors.length];
+        const isRibbon = i % 4 === 0;
+        particles.push({
+          x: ox + (Math.random() - 0.5) * 40,
+          y: oy + (Math.random() - 0.5) * 28,
+          vx: Math.cos(angle) * speed + (Math.random() - 0.5) * 1.4,
+          vy: Math.sin(angle) * speed - Math.random() * 1.8,
+          w: isRibbon ? 11 + Math.random() * 7 : 6 + Math.random() * 6,
+          h: isRibbon ? 3.5 + Math.random() * 2.5 : 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.28,
+          tilt: Math.random() * Math.PI * 2,
+          vTilt: 0.09 + Math.random() * 0.14,
+          gravity: 0.145 + Math.random() * 0.06,
+          drag: 0.984,
+          fill: swatch.fill,
+          stroke: swatch.stroke,
+          bornFrame: frame,
+          life: 175 + Math.floor(Math.random() * 45)
+        });
+      }
+    }
+
+    let frame = 0;
+    const maxFrames = 260;
+
+    // Primera ráfaga: cañones izquierdo y derecho hacia arriba y el centro
+    addCannonWave(0.24, 0.52, 1.15, -Math.PI * 0.36, 48, 5.2, 10.6);
+    addCannonWave(0.76, 0.52, 1.15, -Math.PI * 0.64, 48, 5.2, 10.6);
+
+    // Segunda ráfaga expansiva desde la corona central
+    confettiSecondWaveTimer = window.setTimeout(() => {
+      confettiSecondWaveTimer = null;
+      addCannonWave(0.5, 0.38, 2.35, -Math.PI / 2, 92, 4.4, 10.2);
+    }, 260);
+
+    function tick() {
+      frame += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      let activeCount = 0;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const age = frame - p.bornFrame;
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx + Math.sin(frame * 0.09 + i) * 0.42;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.tilt += p.vTilt;
+
+        let alpha = 1;
+        if (age > p.life - 55) {
+          alpha = Math.max(0, (p.life - age) / 55);
+        }
+
+        if (p.y < height + 36 && alpha > 0.01 && age < p.life) {
+          activeCount += 1;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, Math.cos(p.tilt));
+          ctx.fillStyle = p.fill;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.strokeStyle = p.stroke;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+      }
+
+      if ((activeCount > 0 || confettiSecondWaveTimer !== null) && frame < maxFrames) {
+        confettiRafId = window.requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, width, height);
+        confettiRafId = null;
+      }
+    }
+
+    confettiRafId = window.requestAnimationFrame(tick);
+  }
+
+  if (damonCrownStage) {
+    let isStageVisible = false;
+
+    const triggerCrownBurst = () => {
+      damonCrownStage.classList.add('is-crowned');
+      if (confettiFirstWaveTimer) window.clearTimeout(confettiFirstWaveTimer);
+      confettiFirstWaveTimer = window.setTimeout(() => {
+        confettiFirstWaveTimer = null;
+        launchLondonDoubleConfetti(damonConfettiCanvas);
+      }, 150);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const crownObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.22) {
+              if (!isStageVisible) {
+                isStageVisible = true;
+                triggerCrownBurst();
+              }
+            } else if (!entry.isIntersecting) {
+              isStageVisible = false;
+              damonCrownStage.classList.remove('is-crowned');
+            }
+          });
+        },
+        { threshold: [0, 0.22] }
+      );
+      crownObserver.observe(damonCrownStage);
+    } else {
+      triggerCrownBurst();
+    }
+  }
+
+  /* ---------------- 12. DESPLIEGUE AL SCROLLEAR: GIF DESPEDIDA ---------------- */
+  const farewellGifPlate = document.getElementById('farewellGifPlate');
+  if (farewellGifPlate) {
+    if ('IntersectionObserver' in window) {
+      const farewellObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              farewellGifPlate.classList.add('is-revealed');
+              farewellObserver.unobserve(farewellGifPlate);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+      farewellObserver.observe(farewellGifPlate);
+    } else {
+      farewellGifPlate.classList.add('is-revealed');
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-  vegaEmbed('#grafico-bandos', 'gráficos/grafico_discografias.json', { actions: false })
-    .catch(console.error);
-  
-  vegaEmbed('#grafico-cultura-popular', 'gráficos/dos_legados_del_britpop.json', { actions: false })
-    .catch(console.error);
-});
+    vegaEmbed('#grafico-bandos', 'gráficos/grafico_discografias.json', { actions: false })
+      .catch(console.error);
+
+    vegaEmbed('#grafico-cultura-popular', 'gráficos/dos_legados_del_britpop.json', { actions: false })
+      .catch(console.error);
+  });
 })();

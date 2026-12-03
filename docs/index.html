@@ -105,7 +105,7 @@
           <a href="#tres-caminos">Protagonistas</a>
           <a href="#vigencia-musical">Vigencia</a>
           <a href="#cultura-popular">Cultura Pop</a>
-          <a href="#tercera-base" class="nav-link--tours">Giras mundiales</a>
+          <a href="#tercera-base">Giras mundiales</a>
         </nav>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -540,7 +540,21 @@
           </div>
 
           <!-- Gráfico vigencia musical: Visualización en Flourish -->
-          <div class="chart-plate" role="region" aria-label="Gráfico vigencia musical">
+          <div class="chart-plate chart-plate--taped" role="region" aria-label="Gráfico vigencia musical">
+            <img
+              class="chart-tape chart-tape--yellow chart-tape--tl chart-tape--v1"
+              src="/assets/aistudio/cinta_amarilla_1717772b.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <img
+              class="chart-tape chart-tape--yellow chart-tape--br chart-tape--v1"
+              src="/assets/aistudio/cinta_amarilla_1717772b.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
             <div class="chart-header">
               <div>
                 <h3 class="chart-title">Damon Albarn vs. los hermanos Gallagher: Vigencia discográfica a lo largo de los años</h3>
@@ -617,7 +631,26 @@
             <p>Aunque Liam y Noel Gallagher lanzaron sus últimos discos entre 2022 y 2023, su relevancia volvió a cobrar vida tras su reunión en 2025. Entre lanzamientos esporádicos de álbumes recopilatorios y demos olvidados de los años 90s, los hermanos de Mánchester parecen vivir sustancialmente de lo que alguna vez fueron.</p>
           </div>
 
-          <div id="grafico-bandos"></div>
+          <!-- Gráfico vigencia musical en Altair -->
+          <div class="chart-plate chart-plate--altair chart-plate--taped" role="region" aria-label="Damon Albarn vs. Los Gallagher: dominio en cada tipo de discografía">
+            <img
+              class="chart-tape chart-tape--yellow chart-tape--tr chart-tape--v2"
+              src="/assets/aistudio/cinta_amarilla_1717772b.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <img
+              class="chart-tape chart-tape--yellow chart-tape--bl chart-tape--v2"
+              src="/assets/aistudio/cinta_amarilla_1717772b.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <div class="chart-body">
+              <div id="grafico-bandos"></div>
+            </div>
+          </div>
 
           <script type="text/javascript">
            vegaEmbed('#grafico-bandos', 'grafico_dicografias.json', { actions: false })
@@ -660,6 +693,99 @@
             
             <p>Pero haber ganado el sprint no les aseguró el primer lugar en la maratón. Porque la vigencia en la industria musical, a largo plazo, no la sostuvo la actitud de estrella de rock ni la confrontación mediática, sino que lo hizo la reinvención, la constancia productiva y una ética de trabajo que terminó volcando la balanza a favor de Damon Albarn.</p>
           </div>
+
+          <!-- Coronación de Damon Albarn: imágenes/damon_save.jpg -->
+          <div
+            class="damon-crown-stage"
+            id="damonCrownStage"
+            aria-label="Damon Albarn coronado rey bajo el lema God Save the King"
+          >
+            <div class="damon-london-rays" aria-hidden="true">
+              <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" fill="none">
+                <g opacity="0.16" stroke="#121318" stroke-width="26">
+                  <line x1="0" y1="0" x2="800" y2="450" />
+                  <line x1="800" y1="0" x2="0" y2="450" />
+                </g>
+                <g opacity="0.14" stroke="#FFFFFF" stroke-width="10">
+                  <line x1="0" y1="0" x2="800" y2="450" />
+                  <line x1="800" y1="0" x2="0" y2="450" />
+                </g>
+                <g opacity="0.12" stroke="#1E2165" stroke-width="34">
+                  <line x1="400" y1="0" x2="400" y2="450" />
+                  <line x1="0" y1="225" x2="800" y2="225" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="damon-vinyl-fan" aria-hidden="true">
+              <div class="damon-vinyl-slot damon-vinyl-slot--lt">
+                <svg class="damon-vinyl-disc damon-vinyl-disc--ccw" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="86" fill="#121318" stroke="#000" stroke-width="4" />
+                  <circle cx="90" cy="90" r="74" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="62" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="50" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <path d="M32 50 A70 70 0 0 1 70 24" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+                  <path d="M148 130 A70 70 0 0 1 110 156" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="90" cy="90" r="32" fill="#FFE241" stroke="#000" stroke-width="3" />
+                  <circle cx="90" cy="90" r="22" fill="none" stroke="#000" stroke-width="1" stroke-opacity="0.22" />
+                  <circle cx="90" cy="90" r="5.5" fill="#C02126" stroke="#000" stroke-width="2" />
+                </svg>
+              </div>
+
+              <div class="damon-vinyl-slot damon-vinyl-slot--lb">
+                <svg class="damon-vinyl-disc damon-vinyl-disc--ccw-slow" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="86" fill="#121318" stroke="#000" stroke-width="4" />
+                  <circle cx="90" cy="90" r="74" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="62" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="50" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <path d="M32 50 A70 70 0 0 1 70 24" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+                  <path d="M148 130 A70 70 0 0 1 110 156" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="90" cy="90" r="32" fill="#1E2165" stroke="#000" stroke-width="3" />
+                  <circle cx="90" cy="90" r="22" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.28" />
+                  <circle cx="90" cy="90" r="5.5" fill="#C02126" stroke="#000" stroke-width="2" />
+                </svg>
+              </div>
+
+              <div class="damon-vinyl-slot damon-vinyl-slot--rt">
+                <svg class="damon-vinyl-disc damon-vinyl-disc--cw" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="86" fill="#121318" stroke="#000" stroke-width="4" />
+                  <circle cx="90" cy="90" r="74" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="62" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="50" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <path d="M32 50 A70 70 0 0 1 70 24" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+                  <path d="M148 130 A70 70 0 0 1 110 156" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="90" cy="90" r="32" fill="#FFFFFF" stroke="#000" stroke-width="3" />
+                  <circle cx="90" cy="90" r="22" fill="none" stroke="#1E2165" stroke-width="1" stroke-opacity="0.28" />
+                  <circle cx="90" cy="90" r="5.5" fill="#C02126" stroke="#000" stroke-width="2" />
+                </svg>
+              </div>
+
+              <div class="damon-vinyl-slot damon-vinyl-slot--rb">
+                <svg class="damon-vinyl-disc damon-vinyl-disc--cw-slow" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="86" fill="#121318" stroke="#000" stroke-width="4" />
+                  <circle cx="90" cy="90" r="74" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="62" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="50" fill="none" stroke="#2D2F3A" stroke-width="1.5" />
+                  <path d="M32 50 A70 70 0 0 1 70 24" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+                  <path d="M148 130 A70 70 0 0 1 110 156" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="90" cy="90" r="32" fill="#FFE241" stroke="#000" stroke-width="3" />
+                  <circle cx="90" cy="90" r="22" fill="none" stroke="#000" stroke-width="1" stroke-opacity="0.22" />
+                  <circle cx="90" cy="90" r="5.5" fill="#C02126" stroke="#000" stroke-width="2" />
+                </svg>
+              </div>
+            </div>
+
+            <canvas class="damon-confetti-canvas" id="damonConfettiCanvas" aria-hidden="true"></canvas>
+
+            <div class="damon-crown-art">
+              <img
+                src="imágenes/damon_save.jpg"
+                alt="Ilustración God Save the King con Damon Albarn coronado"
+                class="damon-crown-img"
+                data-damon-fallback="1"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -680,34 +806,30 @@
           </div>
 
           <!-- Gráfico cultura popular en Altair -->
-          <div id="grafico-cultura-popular"></div>
+          <div class="chart-plate chart-plate--altair chart-plate--taped" role="region" aria-label="Dos legados del Britpop: música en series, películas y videojuegos">
+            <img
+              class="chart-tape chart-tape--yellow chart-tape--tl chart-tape--v3"
+              src="/assets/aistudio/cinta_amarilla_1717772b.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <img
+              class="chart-tape chart-tape--yellow chart-tape--br chart-tape--v3"
+              src="/assets/aistudio/cinta_amarilla_1717772b.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <div class="chart-body">
+              <div id="grafico-cultura-popular"></div>
+            </div>
+          </div>
 
           <script type="text/javascript">
            vegaEmbed('#grafico-cultura-popular', 'dos_legados_del_britpop.json', { actions: false })
               .catch(console.error);
           </script>
-
-          <!-- Gráfico cultura popular 1 -->
-          <div class="chart-plate" role="region" aria-label="Gráfico cultura popular 1">
-            <div class="chart-header">
-              <div>
-                <h3 class="chart-title">Dos legados del Britpop: música en series, películas y videojuegos</h3>
-              </div>
-            </div>
-            <div class="chart-body">
-              <div class="chart-svg-wrap" id="popChartContainer"></div>
-              <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:12px; font-size:0.82rem; font-weight:700;">
-                <span style="display:inline-flex; align-items:center; gap:8px;">
-                  <span style="width:16px; height:16px; background:var(--yellow); border:2px solid var(--black); display:inline-block;"></span>
-                  Damon Albarn (241 apariciones)
-                </span>
-                <span style="display:inline-flex; align-items:center; gap:8px;">
-                  <span style="width:16px; height:16px; background:var(--navy); border:2px solid var(--black); display:inline-block;"></span>
-                  Los Gallagher (170 apariciones)
-                </span>
-              </div>
-            </div>
-          </div>
 
           <div class="reading-col" style="margin-top:32px;">
             <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--navy); margin-bottom:10px;">
@@ -716,7 +838,40 @@
             <p>Si hay un terreno donde Damon Albarn juega con ventaja, ese es el de los videojuegos. Sus proyectos acumulan 86 apariciones, casi el triple de las que reúnen los Gallagher. Buena parte de esta diferencia tiene nombre propio: <em>Gorillaz</em>. </p>
 
             <p>La banda virtual que Albarn creó junto al dibujante Jamie Hewlett expandió su universo de personajes animados mucho más allá de la música. Esta identidad le ha permitido alcanzar una presencia más diversa y transversal en la industria de los videojuegos: sus canciones pueden acompañar una carrera, un partido de fútbol, una escena narrativa o una sesión de baile. Así, su repertorio ha llegado a títulos como <em>FIFA</em> y <em>Fortnite</em>, entre muchos otros.</p>
+          </div>
 
+          <!-- GIF participación de Gorillaz en Fortnite con cintas rojas -->
+          <figure class="fortnite-gif-frame">
+            <img
+              class="fortnite-tape fortnite-tape--tl"
+              src="imágenes/cinta_pase.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <img
+              class="fortnite-tape fortnite-tape--br"
+              src="imágenes/cinta_pase.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <div class="fortnite-gif-card">
+              <div class="fortnite-gif-media">
+                <img
+                  src="https://64.media.tumblr.com/abd444d311145c0d3b115dd17af59655/c92ea72f696615b2-41/s640x960/a2df6bb1bff6aea416e88a4393fe379ae073217e.gif"
+                  alt="Participación de Gorillaz en Fortnite"
+                  referrerpolicy="no-referrer"
+                  data-fortnite-fallback="1"
+                />
+              </div>
+              <figcaption class="fortnite-gif-caption">
+                Participación de Gorillaz en <em>Fortnite</em>
+              </figcaption>
+            </div>
+          </figure>
+
+          <div class="reading-col">
             <p>Los Gallagher, en cambio, mantienen una relación más estrecha con la tradición del videojuego musical. Su repertorio, marcado por melodías reconocibles y guitarras protagonistas, encaja especialmente bien en juegos donde el desafío consiste en reproducir o interpretar canciones. Es por ello que no es una sorpresa encontrarlos en <em>Guitar Hero</em>, <em>Rock Band</em> y <em>Rocksmith</em>.</p>
             
             <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--navy); margin:24px 0 10px;">
@@ -743,7 +898,153 @@
             <p>Con apariciones mucho más concentradas en su repertorio de Oasis, los hermanos de Mánchester encuentran en <em>Supersonic</em> (2016) su principal vitrina: el documental sobre la banda reúne 14 canciones de su catálogo. Fuera de esa producción, su música aparece principalmente en dramas, romances y relatos juveniles, donde canciones como  «Wonderwall»y «Stop Crying Your Heart Out» aportan una dimensión emocional y evocan cierta nostalgia generacional.</p>
 
             <p>Albarn, en cambio, juega en una cancha bastante más amplia. Sus canciones aparecen en películas de distintos géneros y épocas, desde <em>Trainspotting</em> (1996), donde coinciden «Sing», de Blur, y «Closet Romantic», de su carrera solista, hasta producciones más recientes como <em>All of Us Strangers</em> (2023) y <em>Aftersun</em> (2022). A esto se suma Gorillaz, cuyo repertorio ha llegado a comedias, películas de acción y ciencia ficción, con títulos como <em>Trolls</em> (2016), <em>The Karate Kid</em> (2010) y <em>Cloverfield</em> (2008).</p>
+          </div>
 
+          <!-- Carrusel en rollo de película 35 mm -->
+          <div
+            class="film-roll-showcase"
+            id="filmRollShowcase"
+            role="region"
+            aria-roledescription="carrusel"
+            aria-label="Películas con música de Damon Albarn, Blur y Gorillaz"
+          >
+            <div class="film-roll-stage">
+              <div class="film-canister" aria-hidden="true">
+                <span class="film-canister-cap film-canister-cap--top"></span>
+                <div class="film-canister-body">
+                  <span class="film-canister-stripe"></span>
+                  <span class="film-canister-code">SIDE-B · 35MM</span>
+                  <span class="film-canister-lip"></span>
+                </div>
+                <span class="film-canister-cap film-canister-cap--bottom"></span>
+                <span class="film-canister-spool"></span>
+              </div>
+
+              <div class="film-strip-viewport" id="filmStripViewport">
+                <div class="film-strip-track" id="filmStripTrack">
+                  <figure class="film-frame">
+                    <div class="film-frame-pic">
+                      <img
+                        src="https://media.biobiochile.cl/wp-content/uploads/2017/01/trainspotting-heroina-680x350.jpg"
+                        alt="Fotograma de Trainspotting (1996)"
+                        referrerpolicy="no-referrer"
+                        loading="lazy"
+                        data-film-fallback="Trainspotting|1996"
+                      />
+                    </div>
+                    <figcaption class="film-frame-caption">
+                      <span class="film-frame-title">Trainspotting</span>
+                      <span class="film-frame-year tabular">1996</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="film-frame">
+                    <div class="film-frame-pic">
+                      <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRE5rX-0BGET7G-AkMpJ5rKUAftFLihaL-Fsq4p4WJADmQg5_CgQSywTBwV&s=10"
+                        alt="Fotograma de All of Us Strangers (2023)"
+                        referrerpolicy="no-referrer"
+                        loading="lazy"
+                        data-film-fallback="All of Us Strangers|2023"
+                      />
+                    </div>
+                    <figcaption class="film-frame-caption">
+                      <span class="film-frame-title">All of Us Strangers</span>
+                      <span class="film-frame-year tabular">2023</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="film-frame">
+                    <div class="film-frame-pic">
+                      <img
+                        src="https://hips.hearstapps.com/hmg-prod/images/aftersun-1667423561.jpg"
+                        alt="Fotograma de Aftersun (2022)"
+                        referrerpolicy="no-referrer"
+                        loading="lazy"
+                        data-film-fallback="Aftersun|2022"
+                      />
+                    </div>
+                    <figcaption class="film-frame-caption">
+                      <span class="film-frame-title">Aftersun</span>
+                      <span class="film-frame-year tabular">2022</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="film-frame">
+                    <div class="film-frame-pic">
+                      <img
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQw4HwMBc5TGkITngscVz9XzOuFUuuGO_zqNjiDsSl5ypwCCegB03gs6jM&s=10"
+                        alt="Fotograma de Trolls (2016)"
+                        referrerpolicy="no-referrer"
+                        loading="lazy"
+                        data-film-fallback="Trolls|2016"
+                      />
+                    </div>
+                    <figcaption class="film-frame-caption">
+                      <span class="film-frame-title">Trolls</span>
+                      <span class="film-frame-year tabular">2016</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="film-frame">
+                    <div class="film-frame-pic">
+                      <img
+                        src="https://img.rtve.es/n/2393002/?w=1600"
+                        alt="Fotograma de The Karate Kid (2010)"
+                        referrerpolicy="no-referrer"
+                        loading="lazy"
+                        data-film-fallback="The Karate Kid|2010"
+                      />
+                    </div>
+                    <figcaption class="film-frame-caption">
+                      <span class="film-frame-title">The Karate Kid</span>
+                      <span class="film-frame-year tabular">2010</span>
+                    </figcaption>
+                  </figure>
+
+                  <figure class="film-frame">
+                    <div class="film-frame-pic">
+                      <img
+                        src="https://hips.hearstapps.com/hmg-prod/images/cloverfield-2-fotogramas-1612020239.jpg?crop=1xw:1xh;center,top&resize=1200:*"
+                        alt="Fotograma de Cloverfield (2008)"
+                        referrerpolicy="no-referrer"
+                        loading="lazy"
+                        data-film-fallback="Cloverfield|2008"
+                      />
+                    </div>
+                    <figcaption class="film-frame-caption">
+                      <span class="film-frame-title">Cloverfield</span>
+                      <span class="film-frame-year tabular">2008</span>
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <div class="film-roll-controls">
+              <div class="film-roll-nav">
+                <button type="button" class="film-ctrl-btn" id="filmPrevBtn" aria-label="Película anterior">
+                  ◀ Anterior
+                </button>
+                <button
+                  type="button"
+                  class="film-ctrl-btn film-ctrl-btn--toggle"
+                  id="filmToggleBtn"
+                  aria-pressed="false"
+                  aria-label="Pausar desplazamiento automático del rollo"
+                >
+                  ❚❚ Pausar
+                </button>
+                <button type="button" class="film-ctrl-btn" id="filmNextBtn" aria-label="Siguiente película">
+                  Siguiente ▶
+                </button>
+              </div>
+              <div class="film-roll-dots" id="filmDots" aria-label="Indicadores de fotograma"></div>
+              <span class="film-roll-counter tabular" id="filmCounter">01 / 06</span>
+            </div>
+          </div>
+
+          <div class="reading-col" style="margin-top:32px;">
             <p>Pero ¿en qué parte del mundo se sigue escuchando a estos británicos? Al mirar los países donde se ambientan las películas y series que incluyen sus canciones, Estados Unidos se queda con el primer lugar, seguido por Reino Unido. Parece que el britpop no necesitó pasaporte para cruzar el Atlántico y terminar musicalizando historias al otro lado del mundo. Después de todo, la rivalidad nació en Inglaterra, pero su banda sonora terminó viajando bastante más lejos.</p>
           </div>
 
@@ -777,64 +1078,164 @@
             <p>Si hasta ahora la competencia parecía bastante reñida, hay una canción que no ha tenido demasiados problemas para imponerse. Song 2, de Blur, ocupa el primer lugar en las tres categorías. El clásico de los noventa parece haber encontrado la fórmula para sobrevivir al paso del tiempo y aparecer prácticamente en cualquier pantalla.</p>
           </div>
 
-          <!-- Disco único de vinilo: Song 2 -->
-          <div class="vinyl-showcase-single" id="vinylShowcase" role="region" aria-label="Disco de Song 2, la canción más sonada en videojuegos, series y cine">
-            <article class="vinyl-card">
-              <div class="vinyl-card-top">
-                <span class="vinyl-format">Song 2 · Blur</span>
-                <span class="vinyl-rank">#1 en las 3 categorías</span>
+          <!-- Escena Song 2 inspirada en el videoclip (1997): amplificadores, lámpara, silla y grito WOOHOO -->
+          <div class="song2-room-stage" id="song2RoomStage">
+            <div class="song2-room-backdrop" aria-hidden="true">
+              <div class="song2-wallpaper"></div>
+              <div class="song2-spotlight"></div>
+              <div class="song2-carpet"></div>
+            </div>
+
+            <div class="song2-prop song2-prop--left" aria-hidden="true">
+              <!-- Amplificador Marshall sobre base con ruedas, tazas y pedal -->
+              <svg class="song2-prop-svg song2-prop-svg--marshall" viewBox="0 0 210 270" fill="none">
+                <!-- Cymbal hint / cable -->
+                <path d="M168 242 C188 242, 198 228, 178 218 C154 206, 172 184, 152 174" stroke="#121318" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M148 248 C176 254, 196 252, 204 242" stroke="#121318" stroke-width="3" stroke-linecap="round" />
+                <!-- Cups on top of Marshall -->
+                <rect x="64" y="42" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#000" stroke-width="2" />
+                <rect x="82" y="45" width="18" height="11" rx="2" fill="#F5F2EA" stroke="#000" stroke-width="2" />
+                <rect x="108" y="48" width="22" height="8" rx="2" fill="#FFFFFF" stroke="#000" stroke-width="2" />
+                <!-- Marshall Head -->
+                <rect x="38" y="56" width="108" height="44" rx="3" fill="#181920" stroke="#000" stroke-width="3.2" />
+                <rect x="46" y="79" width="92" height="12" fill="#D5B263" stroke="#000" stroke-width="2" />
+                <text x="92" y="72" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="10" font-weight="900" font-style="italic" fill="#F5F2EA">Marshall</text>
+                <circle cx="56" cy="85" r="2.2" fill="#121318" />
+                <circle cx="67" cy="85" r="2.2" fill="#121318" />
+                <circle cx="78" cy="85" r="2.2" fill="#121318" />
+                <circle cx="89" cy="85" r="2.2" fill="#121318" />
+                <circle cx="100" cy="85" r="2.2" fill="#121318" />
+                <rect x="122" y="82" width="6" height="6" fill="#C02126" stroke="#000" stroke-width="1.2" />
+                <!-- Warm glow between head & cab -->
+                <rect x="44" y="100" width="96" height="6" fill="#FFE241" fill-opacity="0.75" />
+                <!-- Marshall Cabinet -->
+                <rect x="28" y="106" width="128" height="118" rx="4" fill="#121318" stroke="#000" stroke-width="3.5" />
+                <rect x="36" y="114" width="112" height="102" fill="#232530" stroke="#000" stroke-width="2" />
+                <text x="92" y="168" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="900" font-style="italic" fill="#F5F2EA">Marshall</text>
+                <!-- Flight-case dolly & casters -->
+                <rect x="20" y="224" width="144" height="14" rx="2" fill="#5D5148" stroke="#000" stroke-width="3" />
+                <rect x="20" y="224" width="16" height="14" fill="#9496A5" stroke="#000" stroke-width="2" />
+                <rect x="148" y="224" width="16" height="14" fill="#9496A5" stroke="#000" stroke-width="2" />
+                <circle cx="38" cy="245" r="7" fill="#181920" stroke="#000" stroke-width="2.5" />
+                <circle cx="146" cy="245" r="7" fill="#181920" stroke="#000" stroke-width="2.5" />
+                <!-- Distortion stomp pedal -->
+                <rect x="156" y="228" width="30" height="22" rx="3" fill="#2D2F3A" stroke="#000" stroke-width="2.5" />
+                <rect x="161" y="232" width="20" height="8" rx="1" fill="#FFE241" stroke="#000" stroke-width="1.5" />
+                <circle cx="166" cy="244" r="2.2" fill="#C02126" />
+                <circle cx="176" cy="244" r="2.2" fill="#FFFFFF" />
+              </svg>
+            </div>
+
+            <!-- Disco único de vinilo: Song 2 -->
+            <div class="vinyl-showcase-single" id="vinylShowcase" role="region" aria-label="Disco de Song 2, la canción más sonada en videojuegos, series y cine">
+              <div class="song2-woohoo-burst" id="song2Woohoo" aria-hidden="true">
+                <span class="song2-woohoo-text">WOOHOO!</span>
               </div>
 
-              <div class="vinyl-stage">
-                <div class="vinyl-stage-inner">
-                  <div class="vinyl-sleeve">
-                    <div class="vinyl-sleeve-sticker" aria-hidden="true">
-                      <span class="vinyl-sleeve-band">Blur</span>
-                      <span class="vinyl-sleeve-track">Song 2</span>
+              <article class="vinyl-card">
+                <div class="vinyl-card-top">
+                  <span class="vinyl-format">Song 2 · Blur</span>
+                  <span class="vinyl-rank">#1 en las 3 categorías</span>
+                </div>
+
+                <div class="vinyl-stage">
+                  <div class="vinyl-stage-inner">
+                    <div class="vinyl-sleeve">
+                      <div class="vinyl-sleeve-sticker" aria-hidden="true">
+                        <span class="vinyl-sleeve-band">Blur</span>
+                        <span class="vinyl-sleeve-track">Song 2</span>
+                      </div>
+                      <img
+                        class="vinyl-sleeve-img"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8-9BkbqxmID2lSF9j6BYS4HNiB0JTbFQr_RwacVbUjCyhN0EUKx1wtp0&amp;s=10"
+                        alt="Fotografía de portada de Song 2 de Blur"
+                        referrerpolicy="no-referrer"
+                        data-hide-on-error="1"
+                      />
                     </div>
-                    <img
-                      class="vinyl-sleeve-img"
-                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8-9BkbqxmID2lSF9j6BYS4HNiB0JTbFQr_RwacVbUjCyhN0EUKx1wtp0&amp;s=10"
-                      alt="Fotografía de portada de Song 2 de Blur"
-                      referrerpolicy="no-referrer"
-                      data-hide-on-error="1"
-                    />
-                  </div>
-                  <div class="vinyl-disc-wrap" aria-hidden="true">
-                    <svg class="vinyl-disc" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="80" cy="80" r="78" fill="#121318" stroke="#000" stroke-width="3" />
-                      <circle cx="80" cy="80" r="68" fill="none" stroke="#2D303A" stroke-width="1" />
-                      <circle cx="80" cy="80" r="59" fill="none" stroke="#2D303A" stroke-width="1" />
-                      <circle cx="80" cy="80" r="50" fill="none" stroke="#2D303A" stroke-width="1" />
-                      <circle cx="80" cy="80" r="41" fill="none" stroke="#2D303A" stroke-width="1" />
-                      <path d="M26 44 A66 66 0 0 1 62 20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
-                      <path d="M134 116 A66 66 0 0 1 98 140" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="5" stroke-linecap="round" />
-                      <circle cx="80" cy="80" r="30" fill="#FFE241" stroke="#000" stroke-width="2.5" />
-                      <text x="80" y="70" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="900" fill="#000">BLUR</text>
-                      <text x="80" y="96" text-anchor="middle" font-family="Courier Prime, monospace" font-size="8" font-weight="700" fill="#000">SONG 2</text>
-                      <circle cx="80" cy="80" r="5.5" fill="#F5F2EA" stroke="#000" stroke-width="2" />
-                    </svg>
+                    <div class="vinyl-disc-wrap" aria-hidden="true">
+                      <svg class="vinyl-disc" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="80" cy="80" r="78" fill="#121318" stroke="#000" stroke-width="3" />
+                        <circle cx="80" cy="80" r="68" fill="none" stroke="#2D303A" stroke-width="1" />
+                        <circle cx="80" cy="80" r="59" fill="none" stroke="#2D303A" stroke-width="1" />
+                        <circle cx="80" cy="80" r="50" fill="none" stroke="#2D303A" stroke-width="1" />
+                        <circle cx="80" cy="80" r="41" fill="none" stroke="#2D303A" stroke-width="1" />
+                        <path d="M26 44 A66 66 0 0 1 62 20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+                        <path d="M134 116 A66 66 0 0 1 98 140" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="5" stroke-linecap="round" />
+                        <circle cx="80" cy="80" r="30" fill="#FFE241" stroke="#000" stroke-width="2.5" />
+                        <text x="80" y="70" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="900" fill="#000">BLUR</text>
+                        <text x="80" y="96" text-anchor="middle" font-family="Courier Prime, monospace" font-size="8" font-weight="700" fill="#000">SONG 2</text>
+                        <circle cx="80" cy="80" r="5.5" fill="#F5F2EA" stroke="#000" stroke-width="2" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="vinyl-meta">
-                <ul class="vinyl-breakdown-list">
-                  <li class="vinyl-breakdown-item">
-                    <span class="vinyl-breakdown-cat">Videojuegos</span>
-                    <span class="vinyl-breakdown-val tabular">24 apariciones</span>
-                  </li>
-                  <li class="vinyl-breakdown-item">
-                    <span class="vinyl-breakdown-cat">Series</span>
-                    <span class="vinyl-breakdown-val tabular">19 apariciones</span>
-                  </li>
-                  <li class="vinyl-breakdown-item">
-                    <span class="vinyl-breakdown-cat">Cine</span>
-                    <span class="vinyl-breakdown-val vinyl-breakdown-val--tie tabular">Comparte el #1 en un triple empate junto a Feel Good Inc. (Gorillaz) y Don't Look Back in Anger (Oasis), con 3 apariciones cada una</span>
-                  </li>
-                </ul>
-              </div>
-            </article>
+                <div class="vinyl-meta">
+                  <ul class="vinyl-breakdown-list">
+                    <li class="vinyl-breakdown-item">
+                      <span class="vinyl-breakdown-cat">Videojuegos</span>
+                      <span class="vinyl-breakdown-val tabular">24 apariciones</span>
+                    </li>
+                    <li class="vinyl-breakdown-item">
+                      <span class="vinyl-breakdown-cat">Series</span>
+                      <span class="vinyl-breakdown-val tabular">19 apariciones</span>
+                    </li>
+                    <li class="vinyl-breakdown-item">
+                      <span class="vinyl-breakdown-cat">Cine</span>
+                      <span class="vinyl-breakdown-val vinyl-breakdown-val--tie tabular">Comparte el #1 en un triple empate junto a Feel Good Inc. (Gorillaz) y Don't Look Back in Anger (Oasis), con 3 apariciones cada una</span>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="song2-prop song2-prop--right" aria-hidden="true">
+              <!-- Amplificador Ampeg, lámpara encendida, platillo hi-hat y silla de madera -->
+              <svg class="song2-prop-svg song2-prop-svg--ampeg" viewBox="0 0 220 270" fill="none">
+                <!-- Warm lamp light cone -->
+                <polygon points="44,58 10,136 92,136" fill="#FFE241" fill-opacity="0.22" />
+                <!-- Desk Lamp on Ampeg -->
+                <path d="M96 86 L92 48 L64 38 L52 52" stroke="#181920" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M40 44 L62 56 L54 66 L32 54 Z" fill="#9496A5" stroke="#000" stroke-width="2.5" />
+                <ellipse cx="43" cy="59" rx="10" ry="4" transform="rotate(28 43 59)" fill="#FFE241" stroke="#000" stroke-width="1.5" />
+                <rect x="86" y="82" width="22" height="5" fill="#181920" stroke="#000" stroke-width="2" />
+                <!-- Cups beside lamp -->
+                <rect x="30" y="72" width="13" height="15" rx="2" fill="#FFFFFF" stroke="#000" stroke-width="2" />
+                <rect x="46" y="78" width="16" height="9" rx="2" fill="#F5F2EA" stroke="#000" stroke-width="2" />
+                <!-- Hi-hat cymbal stand behind left -->
+                <line x1="16" y1="126" x2="16" y2="246" stroke="#181920" stroke-width="3" />
+                <ellipse cx="16" cy="144" rx="15" ry="4" fill="#D5B263" stroke="#000" stroke-width="2" />
+                <ellipse cx="16" cy="151" rx="15" ry="4" fill="#B89342" stroke="#000" stroke-width="2" />
+                <!-- Ampeg Head -->
+                <rect x="26" y="87" width="88" height="36" rx="3" fill="#181920" stroke="#000" stroke-width="3" />
+                <rect x="34" y="99" width="72" height="12" fill="#F5F2EA" stroke="#000" stroke-width="1.8" />
+                <rect x="36" y="101" width="14" height="8" fill="#1E2165" />
+                <circle cx="56" cy="105" r="2.2" fill="#000" />
+                <circle cx="65" cy="105" r="2.2" fill="#000" />
+                <circle cx="74" cy="105" r="2.2" fill="#000" />
+                <circle cx="83" cy="105" r="2.2" fill="#000" />
+                <circle cx="92" cy="105" r="2.2" fill="#000" />
+                <!-- Ampeg Cabinet -->
+                <rect x="22" y="123" width="96" height="124" rx="4" fill="#121318" stroke="#000" stroke-width="3.2" />
+                <rect x="30" y="131" width="80" height="108" fill="#1F212B" stroke="#000" stroke-width="2" />
+                <rect x="36" y="138" width="18" height="18" fill="#EAE6DC" stroke="#000" stroke-width="1.5" />
+                <circle cx="45" cy="147" r="5" fill="none" stroke="#1E2165" stroke-width="2.5" />
+                <!-- Wooden Vintage Chair on right -->
+                <rect x="138" y="142" width="8" height="106" fill="#4B2B23" stroke="#000" stroke-width="2.5" />
+                <rect x="184" y="142" width="8" height="106" fill="#4B2B23" stroke="#000" stroke-width="2.5" />
+                <rect x="138" y="144" width="54" height="14" fill="#5D352B" stroke="#000" stroke-width="2.5" />
+                <rect x="148" y="158" width="6" height="36" fill="#4B2B23" stroke="#000" stroke-width="2" />
+                <rect x="162" y="158" width="6" height="36" fill="#4B2B23" stroke="#000" stroke-width="2" />
+                <rect x="176" y="158" width="6" height="36" fill="#4B2B23" stroke="#000" stroke-width="2" />
+                <!-- Chair seat (floral cushion hint) -->
+                <path d="M134 194 L194 194 L198 206 L130 206 Z" fill="#C02126" stroke="#000" stroke-width="2.5" />
+                <rect x="132" y="206" width="64" height="7" fill="#4B2B23" stroke="#000" stroke-width="2.2" />
+                <rect x="134" y="213" width="8" height="36" fill="#4B2B23" stroke="#000" stroke-width="2.5" />
+                <rect x="186" y="213" width="8" height="36" fill="#4B2B23" stroke="#000" stroke-width="2.5" />
+                <line x1="142" y1="226" x2="186" y2="226" stroke="#000" stroke-width="4" />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
@@ -851,7 +1252,21 @@
             <p>Habiendo hecho un repaso por la discografía y el impacto cultural de nuestros protagonistas, los escenarios no pueden quedar de lado.  Teniendo en cuenta la diversidad de proyectos que desarrollaron tanto los hermanos Gallagher como Damon Albarn, quisimos recopilar aquellas giras que los han llevado a visitar países de al menos tres de los cinco continentes, yendo un paso más allá de las presentaciones locales o tours por Norteamérica.</p>
           </div>
 
-          <div class="chart-plate" role="region" aria-label="Gráfico tercera base de datos: conciertos por banda o proyecto">
+          <div class="chart-plate chart-plate--taped" role="region" aria-label="Gráfico tercera base de datos: conciertos por banda o proyecto">
+            <img
+              class="chart-tape chart-tape--red chart-tape--tr chart-tape--v4"
+              src="imágenes/cinta_pase.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
+            <img
+              class="chart-tape chart-tape--red chart-tape--bl chart-tape--v4"
+              src="imágenes/cinta_pase.png"
+              alt=""
+              aria-hidden="true"
+              data-optional-hide="1"
+            />
             <div class="chart-header">
               <div>
                 <h3 class="chart-title">Sobre la carretera: cantidad de conciertos por banda o proyecto (1991–2027)</h3>
@@ -881,11 +1296,65 @@
             <p>Después de tantos años de peleas, insultos y desencuentros, <em>parece que Liam y Noel se necesitaban más de lo que estaban dispuestos a reconocer</em>. Quizás el mayor acierto de Albarn fue no incluir a su hermana Jessica en ninguna banda.</p>
           </div>
 
+          <!-- Televisor CRT 90s con GIF de despedida -->
+          <div
+            class="farewell-tv-wrap"
+            id="farewellGifPlate"
+            role="figure"
+            aria-label="Televisor de los años noventa con Damon Albarn saludando a modo de despedida"
+          >
+            <div class="tv-antennas" aria-hidden="true">
+              <svg width="170" height="58" viewBox="0 0 170 58" fill="none">
+                <line x1="85" y1="54" x2="28" y2="10" stroke="#000000" stroke-width="5" stroke-linecap="round" />
+                <line x1="85" y1="54" x2="142" y2="10" stroke="#000000" stroke-width="5" stroke-linecap="round" />
+                <line x1="85" y1="54" x2="28" y2="10" stroke="#9496A5" stroke-width="2" stroke-linecap="round" />
+                <line x1="85" y1="54" x2="142" y2="10" stroke="#9496A5" stroke-width="2" stroke-linecap="round" />
+                <circle cx="28" cy="10" r="6" fill="#C02126" stroke="#000000" stroke-width="2.5" />
+                <circle cx="142" cy="10" r="6" fill="#FFE241" stroke="#000000" stroke-width="2.5" />
+                <path d="M58 58 L64 46 H106 L112 58 Z" fill="#1E2165" stroke="#000000" stroke-width="3" />
+              </svg>
+            </div>
+
+            <div class="tv-cabinet">
+              <div class="tv-crt-bezel">
+                <div class="tv-crt-screen">
+                  <img
+                    src="https://media.tenor.com/foMpTq8YKJ8AAAAM/damon-albarn-wave.gif"
+                    alt="Damon Albarn saludando con la mano a modo de despedida"
+                    class="farewell-gif-img"
+                    referrerpolicy="no-referrer"
+                    data-farewell-fallback="1"
+                  />
+                  <div class="tv-crt-scanlines" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="tv-controls-panel" aria-hidden="true">
+                <span class="tv-power-led"></span>
+                <div class="tv-dial tv-dial--yellow">
+                  <span class="tv-dial-knob"></span>
+                </div>
+                <div class="tv-dial tv-dial--navy">
+                  <span class="tv-dial-knob"></span>
+                </div>
+                <div class="tv-speaker-grille">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tv-feet" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+
         </div>
       </section>
 
       <!-- 9. SECCIÓN 6: FINAL + VOTACIÓN LOCAL -->
-      <section id="final" class="wf-section wf-section--paper">
+      <section id="final" class="wf-section wf-section--paper wf-section--final">
+        <div class="uk-bunting-bar" aria-hidden="true"></div>
         <div class="container">
           <div class="wf-heading-box">
             <span class="wf-kicker">Entonces...</span><br />
@@ -947,7 +1416,7 @@
               </div>
 
               <p class="poll-status-note" id="pollStatusNote">
-                Elige una opción arriba para emitir tu voto único y definitivo.
+                Elige una opción arriba para emitir tu voto en esta visita.
               </p>
             </div>
           </div>
@@ -963,6 +1432,18 @@
       </div>
     </footer>
 
+  </div>
+
+  <!-- Tarjeta emergente simpática al votar -->
+  <div class="vote-reaction-stage" id="voteReactionStage" aria-hidden="true">
+    <button
+      type="button"
+      class="vote-reaction-card"
+      id="voteReactionCard"
+      aria-label="Cerrar imagen de reacción"
+    >
+      <img src="" alt="" class="vote-reaction-img" id="voteReactionImg" />
+    </button>
   </div>
 
   <script src="https://public.flourish.studio/resources/embed.js"></script>

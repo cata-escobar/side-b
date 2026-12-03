@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side-B — Treinta años después de la Batalla del Britpop</title>
+  <meta name="description" content="Webstory periodística y de datos sobre Damon Albarn y los hermanos Gallagher tras la Batalla del Britpop de 1995. Discografía, cultura popular y giras (1991–2027)." />
+  <meta property="og:title" content="Side-B — Treinta años después de la Batalla del Britpop" />
+  <meta property="og:description" content="¿Qué fue de Damon Albarn y los hermanos Gallagher luego de Blur y Oasis? Crónica visual, reproductor retro y datos de tres décadas." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body class="is-ticket-locked">
+
+  <!-- BIENVENIDA: TICKET DE CONCIERTO VIP -->
+  <div class="vip-gate" id="vipTicketGate" role="dialog" aria-modal="true" aria-labelledby="vipTicketTitle">
+    <div class="vip-gate-kicker">Side-B presenta · Acceso al archivo 1995–2026</div>
+
+    <button type="button" class="vip-ticket-btn" id="vipTicketBtn" aria-label="Ingresar a la webstory con ticket de concierto VIP">
+      <div class="vip-ticket-main">
+        <div class="vip-ticket-banner">
+          <span>VIP PASS · ADMIT ONE</span>
+          <span class="tabular">N° 1995-2026</span>
+        </div>
+
+        <h2 class="vip-ticket-headline" id="vipTicketTitle">
+          The Britpop Experience
+        </h2>
+
+        <div class="vip-ticket-meta tabular">
+          <div>
+            <span class="vip-meta-lbl">Escenario</span>
+            <span class="vip-meta-val">Londres / Mánchester</span>
+          </div>
+          <div>
+            <span class="vip-meta-lbl">Protagonistas</span>
+            <span class="vip-meta-val">Albarn &amp; Gallagher</span>
+          </div>
+        </div>
+
+        <div class="vip-ticket-cta">
+          <span>Cortar ticket y entrar</span>
+          <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+            <path d="M0 6h10V2h2v2h2v2h2v2h-2v2h-2v2h-2V8H0V6z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="vip-ticket-stub" aria-hidden="true">
+        <div class="vip-stub-tag">VIP · SIDE-B</div>
+
+        <svg width="46" height="58" viewBox="0 0 60 76" fill="none">
+          <path d="M12 6 L42 6 C52 6 56 14 56 22 C56 29 51 34 45 36 C53 38 58 44 58 53 C58 64 50 70 39 70 L12 70 Z" fill="#1E2165" stroke="#000000" stroke-width="3" />
+          <path d="M4 12 L12 6 L12 70 L4 64 Z" fill="#C02126" stroke="#000000" stroke-width="2.5" />
+          <rect x="20" y="18" width="14" height="40" rx="2" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+          <circle cx="27" cy="28" r="5" fill="#9496A5" stroke="#000000" stroke-width="1.5" />
+          <circle cx="27" cy="48" r="5" fill="#9496A5" stroke="#000000" stroke-width="1.5" />
+        </svg>
+
+        <div>
+          <svg width="110" height="28" viewBox="0 0 110 28" fill="#000">
+            <rect x="0" y="0" width="4" height="22" /><rect x="7" y="0" width="2" height="22" />
+            <rect x="12" y="0" width="6" height="22" /><rect x="21" y="0" width="2" height="22" />
+            <rect x="26" y="0" width="3" height="22" /><rect x="33" y="0" width="5" height="22" />
+            <rect x="41" y="0" width="2" height="22" /><rect x="46" y="0" width="4" height="22" />
+            <rect x="54" y="0" width="6" height="22" /><rect x="63" y="0" width="2" height="22" />
+            <rect x="68" y="0" width="3" height="22" /><rect x="75" y="0" width="5" height="22" />
+            <rect x="84" y="0" width="2" height="22" /><rect x="89" y="0" width="4" height="22" />
+            <rect x="97" y="0" width="3" height="22" /><rect x="103" y="0" width="6" height="22" />
+          </svg>
+          <div class="tabular" style="font-size:0.68rem; font-weight:700; letter-spacing:0.12em;">FILA 95 · ASIENTO B</div>
+        </div>
+      </div>
+    </button>
+
+    <div class="vip-gate-hint">
+      Haz clic sobre el ticket para desplegar la historia completa
+    </div>
+  </div>
+
+  <div class="site-shell" id="siteShell">
+
+    <!-- 1. TOP BAR -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <!-- Espacio para el logo principal: imágenes/logo_real.png -->
+        <a href="#portada" class="brand-mark" aria-label="Side-B — Inicio">
+          <img
+            src="imágenes/logo_real.png"
+            alt="Side-B"
+            class="brand-logo-img"
+            data-logo-fallback="1"
+          />
+        </a>
+
+        <nav class="top-nav" aria-label="Navegación principal">
+          <a href="#batalla-britpop">Batalla 1995</a>
+          <a href="#tres-caminos">Protagonistas</a>
+          <a href="#vigencia-musical">Vigencia</a>
+          <a href="#cultura-popular">Cultura Pop</a>
+          <a href="#tercera-base" class="nav-link--tours">Giras mundiales</a>
+        </nav>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="readProgress"></div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. HERO PORTADA -->
+      <section id="portada" class="hero-cover">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img
+            class="hero-backdrop-photo"
+            src="https://consequence.net/wp-content/uploads/2025/06/Blur-v-Oasis.jpg?quality=80"
+            alt=""
+            referrerpolicy="no-referrer"
+            data-fallback="hero"
+          />
+          <div class="hero-backdrop-halftone"></div>
+        </div>
+
+        <div class="container">
+          <div class="hero-center-box">
+            <h1 class="hero-title">Treinta años después de la Batalla del Britpop</h1>
+
+            <p class="hero-subtitle">
+              ¿Qué fue de Damon Albarn y los hermanos Gallagher luego de Blur y Oasis?
+            </p>
+
+            <div>
+              <a href="#reproductor" class="key-btn key-btn--black">
+                <span>Comenzar</span>
+                <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                  <path d="M0 6h10V2h2v2h2v2h2v2h-2v2h-2v2h-2V8H0V6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BANDA SONORA SIDE-B: PLAYLIST DE SPOTIFY -->
+      <section id="reproductor" class="player-band" aria-label="Banda sonora opcional de Side-B">
+        <div class="container">
+          <div class="cassette-player spotify-player">
+            <div class="spotify-player-heading">
+              <div>
+                <h2 class="player-title">GET ONTO IT, LAD!</h2>
+                <p class="spotify-player-copy">
+                  Lo mejor de Damon Albarn y los hermanos Galalgher para acompañar tu lectura. No es indispensable que la escuches, pero te prometemos que la experiencia será mejor si lo haces.
+                </p>
+              </div>
+              <div class="spotify-stamp" aria-hidden="true">SIDE<br />B</div>
+            </div>
+            <div class="spotify-embed-wrap">
+              <iframe
+                title="Playlist SIDE-B MIX: Blur y Oasis en Spotify"
+                style="border-radius: 8px; display: block;"
+                src="https://open.spotify.com/embed/playlist/1lvzxVtuB6zH9wjJcGwN0S?utm_source=generator&amp;si=524277d45f754df1"
+                width="100%"
+                height="352"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LA BATALLA DEL BRITPOP + CÁMARA DIGITAL -->
+      <section id="batalla-britpop" class="wf-section wf-section--yellow">
+        <div class="container">
+          <div class="wf-heading-box">
+            <span class="wf-kicker">El Origen</span><br />
+            <h2 class="wf-title">La Batalla del Britpop</h2>
+          </div>
+
+          <div class="reading-col">
+            <p>
+              En octubre de 1995, los máximos representantes del pop británico se vieron las caras en el enfrentamiento mediático que marcó un antes y un después en sus carreras: la “Batalla del Britpop” entre Blur y Oasis. La respuesta del público dejó un claro ganador, situando a los hermanos Gallagher en la cúspide de la cultura musical durante gran parte de la década siguiente. Con éxitos como <em>(What's the story?) Morning Glory</em> y <em>Definitely Maybe</em>, Oasis parecía acomodarse en el trono, relegando a Blur a un segundo plano y proyectando su sombra sobre el grupo dirigido por Damon Albarn.
+            </p>
+          </div>
+
+          <!-- Diseño de cámara digital (Wireframe): Carrusel de imágenes de la época -->
+          <div class="camera-shell" role="region" aria-label="Cámara digital de archivo: Batalla del Britpop">
+            <div class="camera-lcd">
+              <div class="camera-screen" id="cameraScreen">
+                <img id="camImg" src="" alt="" referrerpolicy="no-referrer" />
+                <div class="cam-hud-top">
+                  <span id="camHudMode">PLAY ▶ ARCHIVO 1995</span>
+                  <span class="tabular" id="camHudCounter">01 / 03</span>
+                </div>
+                <button type="button" class="cam-nav-arrow cam-prev" id="camPrev" aria-label="Imagen anterior">
+                  <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                    <path d="M16 6H6V2H4v2H2v2H0v2h2v2h2v2h2V8h10V6z" />
+                  </svg>
+                </button>
+                <button type="button" class="cam-nav-arrow cam-next" id="camNext" aria-label="Siguiente imagen">
+                  <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                    <path d="M0 6h10V2h2v2h2v2h2v2h-2v2h-2v2h-2V8H0V6z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="cam-caption-bar">
+                <span id="camCaption"></span>
+              </div>
+              <div class="cam-dots" id="camDots" aria-label="Paginación de cámara"></div>
+            </div>
+
+            <div class="camera-controls-col">
+              <div class="cam-top-btns">
+                <button type="button" class="cam-round-btn" id="camFilterBtn" title="Alternar blanco y negro">B/N</button>
+                <button type="button" class="cam-round-btn cam-round-btn--grey" id="camSnapBtn" title="Siguiente toma">REC</button>
+              </div>
+              <div class="cam-dpad" aria-label="Cruceta de cámara">
+                <span></span>
+                <button type="button" class="dpad-btn" id="dpadUp" aria-label="Filtro fanzine">▲</button>
+                <span></span>
+                <button type="button" class="dpad-btn" id="dpadLeft" aria-label="Foto anterior">◀</button>
+                <span style="font-size:0.6rem; font-weight:900; display:flex; align-items:center; justify-content:center;">OK</span>
+                <button type="button" class="dpad-btn" id="dpadRight" aria-label="Foto siguiente">▶</button>
+                <span></span>
+                <button type="button" class="dpad-btn" id="dpadDown" aria-label="Filtro color">▼</button>
+                <span></span>
+              </div>
+              <div class="camera-controls-note">
+                Cámara Digital ’95<br />
+                Usa ◀ ▶ o B/N
+              </div>
+            </div>
+          </div>
+
+          <div class="reading-col camera-after-copy">
+            <p>
+              Para muchas personas, la figura de Damon Albarn se reduce únicamente a su trabajo con Blur. Pero lo que muchos desconocen es que la mente y la voz de una de las bandas virtuales más importantes de los últimos veinte años, <em>Gorillaz</em>, es la misma que lideró al cuarteto de Londres.
+            </p>
+
+            <p>
+              Sumado a esto, el potencial artístico de Albarn ha motivado que se involucre en distintos proyectos y espacios. Con una producción discográfica sin pausas, ha podido mantener vivas las esencias de cada banda que ha liderado de manera simultánea, sin agotar su capacidad musical y creativa.
+            </p>
+
+            <p>
+              Lejos de haber quedado en el recuerdo y la nostalgia británica de los noventas, Albarn parece haber encontrado una manera de perdurar en el tiempo que Oasis no logró imitar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ENTRE LONDRES Y MANCHESTER — TARJETAS VIP INTERACTIVAS -->
+      <section id="tres-caminos" class="wf-section wf-section--white">
+        <div class="container">
+          <div class="wf-heading-box">
+            <span class="wf-kicker">Dos ciudades, tres trayectorias</span><br />
+            <h2 class="wf-title">Entre Londres y Manchester</h2>
+          </div>
+
+          <div class="reading-col">
+            <p>
+              Porque no son solamente Blur y Oasis, te invitamos a conocer un poco más sobre los proyectos y el estilo de nuestros protagonistas.
+            </p>
+          </div>
+
+          <div class="profiles-grid">
+            <!-- TARJETA VIP 1: DAMON ALBARN (Inicia cerrada mostrando el dorso) -->
+            <article class="profile-card-slot profile-card--albarn">
+              <div class="vip-pass-clip" aria-hidden="true">
+                <svg width="48" height="50" viewBox="0 0 48 50" fill="none">
+                  <rect x="14" y="2" width="20" height="12" rx="6" fill="#D9DCE5" stroke="#000000" stroke-width="2.5" />
+                  <rect x="19" y="5.5" width="10" height="5" rx="2.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+                  <rect x="15" y="13" width="18" height="10" rx="2" fill="#9496A5" stroke="#000000" stroke-width="2.5" />
+                  <line x1="18" y1="16.5" x2="30" y2="16.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="24" cy="20" r="1.8" fill="#000000" />
+                  <path d="M18 23H30V41C30 43.8 27.3 46 24 46C20.7 46 18 43.8 18 41V23Z" fill="#C4C7D2" stroke="#000000" stroke-width="2.5" />
+                  <line x1="21.5" y1="26" x2="21.5" y2="41" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <button
+                type="button"
+                class="profile-flip-btn"
+                aria-pressed="false"
+                data-revealed-label="Damon Albarn: mostrando perfil completo. Presiona para volver al dorso de la credencial."
+                data-closed-label="Credencial VIP Guest cerrada. Presiona para dar vuelta la tarjeta y descubrir al protagonista."
+                aria-label="Credencial VIP Guest cerrada. Presiona para dar vuelta la tarjeta y descubrir al protagonista."
+              >
+                <div class="profile-flip-inner">
+                  <!-- DORSO DE LA TARJETA (Espacio para cinta adhesiva: imágenes/cinta_pase.png y fondo en CSS: imágenes/amarillo_pase.jpeg) -->
+                  <div class="profile-face profile-face--back">
+                    <img
+                      class="vip-bb-tape vip-bb-tape--tl"
+                      src="imágenes/cinta_pase.png"
+                      alt=""
+                      aria-hidden="true"
+                      data-optional-hide="1"
+                    />
+                    <img
+                      class="vip-bb-tape vip-bb-tape--br"
+                      src="imágenes/cinta_pase.png"
+                      alt=""
+                      aria-hidden="true"
+                      data-optional-hide="1"
+                    />
+
+                    <div class="vip-bb-header" aria-hidden="true">
+                      <div class="vip-pass-slot"></div>
+                    </div>
+
+                    <div class="vip-bb-center" aria-hidden="true">
+                      <div class="vip-bb-wordmark">
+                        <span class="vip-bb-vip">VIP</span>
+                        <div class="vip-bb-guest-band">
+                          <span class="vip-bb-guest">GUEST</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="vip-bb-footer">
+                      <span class="vip-bb-cta">
+                        <svg width="14" height="12" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                          <path d="M0 6h10V2h2v2h2v2h2v2h-2v2h-2v2h-2V8H0V6z" />
+                        </svg>
+                        <span>Presionar para descubrir</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- FRENTE DE LA TARJETA: DAMON ALBARN -->
+                  <div class="profile-face profile-face--front">
+                    <div class="vip-pass-header">
+                      <div class="vip-pass-slot" aria-hidden="true"></div>
+                      <div class="vip-pass-header-row">
+                        <span class="vip-pass-badge">VIP · ALL ACCESS</span>
+                        <span class="vip-pass-meta tabular">BACKSTAGE · LONDRES</span>
+                      </div>
+                    </div>
+
+                    <div class="vip-pass-body">
+                      <div class="avatars-row">
+                        <!-- Espacio para retrato Damon Albarn: imágenes/albarn1.jpeg -->
+                        <div class="avatar-circle" aria-hidden="true">
+                          <img src="imágenes/albarn1.jpeg" alt="Damon Albarn" data-portrait="albarn" />
+                        </div>
+                        <!-- Espacio para firma Damon Albarn: imágenes/firmaalbarn1.jpeg -->
+                        <div class="avatar-side-box">
+                          <img src="imágenes/firmaalbarn1.jpeg" alt="Firma y estética Damon Albarn" data-signature="albarn" />
+                        </div>
+                        <div>
+                          <div class="profile-name-bar profile-name-bar--albarn">Damon Albarn</div>
+                          <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">
+                            Londres · Blur · Gorillaz · The Good the Bad &amp; the Queen · Solista
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin:0; font-size:0.94rem;">
+                        Mutación constante: del pop irónico londinense en Blur a la animación global de Gorillaz, colaboraciones africanas y proyectos solistas sin pausas prolongadas.
+                      </p>
+                    </div>
+
+                    <div class="vip-pass-footer">
+                      <div class="vip-pass-serial">
+                        <span class="vip-pass-folio tabular">PASS #01 · SIDE-B</span>
+                        <span class="vip-pass-code tabular">LDN-1995-ALBARN</span>
+                        <span class="vip-pass-flip-hint">Tocar para volver al dorso ↻</span>
+                      </div>
+                      <div class="vip-pass-barcode">
+                        <svg width="144" height="30" viewBox="0 0 144 30" fill="#121318" aria-hidden="true">
+                          <rect x="0" y="0" width="3" height="30" /><rect x="5" y="0" width="2" height="30" />
+                          <rect x="10" y="0" width="5" height="30" /><rect x="18" y="0" width="2" height="30" />
+                          <rect x="23" y="0" width="4" height="30" /><rect x="30" y="0" width="2" height="30" />
+                          <rect x="35" y="0" width="6" height="30" /><rect x="44" y="0" width="2" height="30" />
+                          <rect x="49" y="0" width="3" height="30" /><rect x="55" y="0" width="5" height="30" />
+                          <rect x="63" y="0" width="2" height="30" /><rect x="68" y="0" width="2" height="30" />
+                          <rect x="73" y="0" width="6" height="30" /><rect x="82" y="0" width="3" height="30" />
+                          <rect x="88" y="0" width="2" height="30" /><rect x="93" y="0" width="5" height="30" />
+                          <rect x="101" y="0" width="2" height="30" /><rect x="106" y="0" width="4" height="30" />
+                          <rect x="113" y="0" width="2" height="30" /><rect x="118" y="0" width="6" height="30" />
+                          <rect x="127" y="0" width="2" height="30" /><rect x="132" y="0" width="4" height="30" />
+                          <rect x="139" y="0" width="5" height="30" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </article>
+
+            <!-- TARJETA VIP 2: LIAM Y NOEL GALLAGHER (Inicia cerrada mostrando el dorso) -->
+            <article class="profile-card-slot profile-card--gallagher">
+              <div class="vip-pass-clip" aria-hidden="true">
+                <svg width="48" height="50" viewBox="0 0 48 50" fill="none">
+                  <rect x="14" y="2" width="20" height="12" rx="6" fill="#D9DCE5" stroke="#000000" stroke-width="2.5" />
+                  <rect x="19" y="5.5" width="10" height="5" rx="2.5" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+                  <rect x="15" y="13" width="18" height="10" rx="2" fill="#9496A5" stroke="#000000" stroke-width="2.5" />
+                  <line x1="18" y1="16.5" x2="30" y2="16.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="24" cy="20" r="1.8" fill="#000000" />
+                  <path d="M18 23H30V41C30 43.8 27.3 46 24 46C20.7 46 18 43.8 18 41V23Z" fill="#C4C7D2" stroke="#000000" stroke-width="2.5" />
+                  <line x1="21.5" y1="26" x2="21.5" y2="41" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <button
+                type="button"
+                class="profile-flip-btn"
+                aria-pressed="false"
+                data-revealed-label="Liam y Noel Gallagher: mostrando perfil completo. Presiona para volver al dorso de la credencial."
+                data-closed-label="Credencial VIP Guest cerrada. Presiona para dar vuelta la tarjeta y descubrir al protagonista."
+                aria-label="Credencial VIP Guest cerrada. Presiona para dar vuelta la tarjeta y descubrir al protagonista."
+              >
+                <div class="profile-flip-inner">
+                  <!-- DORSO DE LA TARJETA (Espacio para cinta adhesiva: imágenes/cinta_pase.png y fondo en CSS: imágenes/amarillo_pase.jpeg) -->
+                  <div class="profile-face profile-face--back">
+                    <img
+                      class="vip-bb-tape vip-bb-tape--tl"
+                      src="imágenes/cinta_pase.png"
+                      alt=""
+                      aria-hidden="true"
+                      data-optional-hide="1"
+                    />
+                    <img
+                      class="vip-bb-tape vip-bb-tape--br"
+                      src="imágenes/cinta_pase.png"
+                      alt=""
+                      aria-hidden="true"
+                      data-optional-hide="1"
+                    />
+
+                    <div class="vip-bb-header" aria-hidden="true">
+                      <div class="vip-pass-slot"></div>
+                    </div>
+
+                    <div class="vip-bb-center" aria-hidden="true">
+                      <div class="vip-bb-wordmark">
+                        <span class="vip-bb-vip">VIP</span>
+                        <div class="vip-bb-guest-band">
+                          <span class="vip-bb-guest">GUEST</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="vip-bb-footer">
+                      <span class="vip-bb-cta">
+                        <svg width="14" height="12" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                          <path d="M0 6h10V2h2v2h2v2h2v2h-2v2h-2v2h-2V8H0V6z" />
+                        </svg>
+                        <span>Presionar para descubrir</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- FRENTE DE LA TARJETA: LIAM Y NOEL GALLAGHER -->
+                  <div class="profile-face profile-face--front">
+                    <div class="vip-pass-header">
+                      <div class="vip-pass-slot" aria-hidden="true"></div>
+                      <div class="vip-pass-header-row">
+                        <span class="vip-pass-badge">VIP · ALL ACCESS</span>
+                        <span class="vip-pass-meta tabular">BACKSTAGE · MÁNCHESTER</span>
+                      </div>
+                    </div>
+
+                    <div class="vip-pass-body">
+                      <div class="avatars-row">
+                        <!-- Espacio para retrato Liam y Noel Gallagher: imágenes/gallagher1.jpeg -->
+                        <div class="avatar-circle avatar-circle--navy" aria-hidden="true">
+                          <img src="imágenes/gallagher1.jpeg" alt="Liam y Noel Gallagher" data-portrait="gallagher" />
+                        </div>
+                        <!-- Espacio para firma hermanos Gallagher: imágenes/firmagallagher1.jpeg -->
+                        <div class="avatar-side-box">
+                          <img src="imágenes/firmagallagher1.jpeg" alt="Firma y estética hermanos Gallagher" data-signature="gallagher" />
+                        </div>
+                        <div>
+                          <div class="profile-name-bar profile-name-bar--gallagher">Liam y Noel Gallagher</div>
+                          <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">
+                            Mánchester · Oasis · Beady Eye · High Flying Birds · Carreras solistas
+                          </div>
+                        </div>
+                      </div>
+                      <p style="margin:0; font-size:0.94rem;">
+                        Minimalismo y frontalidad obrera: tras la ruptura de 2009 dividieron su camino en cuatro proyectos paralelos, manteniendo su hegemonía en los grandes estadios y giras.
+                      </p>
+                    </div>
+
+                    <div class="vip-pass-footer">
+                      <div class="vip-pass-serial">
+                        <span class="vip-pass-folio tabular">PASS #02 · SIDE-B</span>
+                        <span class="vip-pass-code tabular">MCR-1995-GALLAGHER</span>
+                        <span class="vip-pass-flip-hint">Tocar para volver al dorso ↻</span>
+                      </div>
+                      <div class="vip-pass-barcode">
+                        <svg width="144" height="30" viewBox="0 0 144 30" fill="#121318" aria-hidden="true">
+                          <rect x="0" y="0" width="5" height="30" /><rect x="8" y="0" width="2" height="30" />
+                          <rect x="13" y="0" width="4" height="30" /><rect x="20" y="0" width="2" height="30" />
+                          <rect x="25" y="0" width="6" height="30" /><rect x="34" y="0" width="2" height="30" />
+                          <rect x="39" y="0" width="3" height="30" /><rect x="45" y="0" width="5" height="30" />
+                          <rect x="53" y="0" width="2" height="30" /><rect x="58" y="0" width="4" height="30" />
+                          <rect x="65" y="0" width="2" height="30" /><rect x="70" y="0" width="6" height="30" />
+                          <rect x="79" y="0" width="2" height="30" /><rect x="84" y="0" width="3" height="30" />
+                          <rect x="90" y="0" width="5" height="30" /><rect x="98" y="0" width="2" height="30" />
+                          <rect x="103" y="0" width="2" height="30" /><rect x="108" y="0" width="6" height="30" />
+                          <rect x="117" y="0" width="3" height="30" /><rect x="123" y="0" width="2" height="30" />
+                          <rect x="128" y="0" width="5" height="30" /><rect x="136" y="0" width="2" height="30" />
+                          <rect x="141" y="0" width="3" height="30" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SECCIÓN 3: ANATOMÍA DE LA VIGENCIA MUSICAL (FONDO ROJO) -->
+      <section id="vigencia-musical" class="wf-section wf-section--red">
+        <div class="container">
+          <div class="wf-heading-box">
+            <span class="wf-kicker">El primer descubrimiento</span><br />
+            <h2 class="wf-title">Anatomía de la vigencia musical</h2>
+          </div>
+
+          <div class="reading-col">
+            <p>Mediante un cuidadoso proceso de investigación, recopilamos diferentes tipos de datos de las carreras musicales de los hermanos Gallagher y Damon Albarn. Sin embargo, no nos limitamos a Oasis y Blur: fuimos un paso más allá e incorporamos todos los proyectos en los que han participado hasta la fecha.</p>
+            
+            <p>El resultado fue una base de datos que reúne a Gorillaz, Noel Gallagher’s High Flying Birds, Beady Eye, The Good, the Bad & the Queen y las respectivas incursiones solistas de sus integrantes.</p>
+
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--yellow); margin-bottom:10px;">
+              El eco de 1995
+            </h3>
+            <p>El trabajo constante y en paralelo que realizó Albarn con Gorillaz y Blur, mientras los cabecillas de Oasis pasaban de pelea en pelea, rindió sus frutos a largo plazo. Mirando la discografía conjunta de ambos protagonistas, la verdadera victoria no fue del que gritó más fuerte por allá en los años noventa, sino que del que nunca dejó de producir: Damon Albarn.</p>
+          </div>
+
+          <!-- Gráfico vigencia musical: Visualización en Flourish -->
+          <div class="chart-plate" role="region" aria-label="Gráfico vigencia musical">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Damon Albarn vs. los hermanos Gallagher: Vigencia discográfica a lo largo de los años</h3>
+              </div>
+            </div>
+
+            <div class="chart-body">
+              <div class="flourish-embed flourish-chart" data-src="visualisation/31065277">
+                <noscript>
+                  <img src="https://public.flourish.studio/visualisation/31065277/thumbnail" width="100%" alt="chart visualization" />
+                </noscript>
+              </div>
+              <div class="flourish-fallback" data-for="visualisation/31065277">
+                <a href="https://public.flourish.studio/visualisation/31065277/visualisation.json?ref=embed-script">
+                  https://public.flourish.studio/visualisation/31065277/visualisation.json?ref=embed-script
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="reading-col">
+            <p>Tal vez en respuesta a sus caracteres conflictivos, los Gallagher desarrollaron una gran variedad de proyectos musicales, con un total de cinco agrupaciones (contando a Oasis), que se han mantenido vigentes por 30 años, desde el lanzamiento de Definitely Maybe en 1994. En comparación, los cuatro proyectos que ha construido Damon Albarn pueden parecer pocos, pero la producción musical de estos cuenta una historia distinta.</p>
+          </div>
+
+          <!-- Carrusel horizontal de 8 imágenes para crónica 1: imágenes/carrusel_1.jpeg .. carrusel_8.jpeg -->
+          <div class="wide-carousel" role="region" aria-label="Carrusel de imágenes">
+            <button type="button" class="wide-arrow wide-arrow--prev" id="c1Prev" aria-label="Anterior">
+              <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                <path d="M16 6H6V2H4v2H2v2H0v2h2v2h2v2h2V8h10V6z" />
+              </svg>
+            </button>
+
+            <div class="wide-carousel-viewport">
+              <div class="wide-carousel-track" id="c1Track">
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_1.jpeg" alt="Discografía Blur" data-poster-idx="0" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_2.jpeg" alt="Discografía Oasis" data-poster-idx="1" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_3.jpeg" alt="Discografía Gorillaz" data-poster-idx="2" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_4.jpeg" alt="Discografía Noel Gallagher's High Flying Birds" data-poster-idx="3" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_5.jpeg" alt="Discografía Liam Gallagher" data-poster-idx="4" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_6.jpeg" alt="Discografía Beady Eye" data-poster-idx="5" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_7.jpeg" alt="Discografía Damon Albarn" data-poster-idx="6" />
+                </div>
+                <div class="wide-carousel-slide">
+                  <img src="imágenes/carrusel_8.jpeg" alt="Discografía The Good, the Bad &amp; the Queen" data-poster-idx="7" />
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="wide-arrow wide-arrow--next" id="c1Next" aria-label="Siguiente">
+              <svg width="16" height="14" viewBox="0 0 16 14" fill="currentColor" aria-hidden="true">
+                <path d="M0 6h10V2h2v2h2v2h2v2h-2v2h-2v2h-2V8H0V6z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="reading-col">
+            <p>Desde el lanzamiento de Leisure en 1991, Albarn ha logrado publicar un total de 64 discos físicos, de los cuales casi la mitad son álbumes de estudio. Los más recientes datan de 2023, en el caso de <em>The Ballad of Darren</em> (Blur), y 2026, en el caso de <em>The Mountain</em> (Gorillaz). Esto, como se podrá ver más adelante, reunió a miles de los fans de cada banda en torno a nuevo contenido gracias a las giras mundiales de promoción de ambos discos.</p>
+          </div>
+
+          <div class="reading-col">
+            <p>Aunque Liam y Noel Gallagher lanzaron sus últimos discos entre 2022 y 2023, su relevancia volvió a cobrar vida tras su reunión en 2025. Entre lanzamientos esporádicos de álbumes recopilatorios y demos olvidados de los años 90s, los hermanos de Mánchester parecen vivir sustancialmente de lo que alguna vez fueron.</p>
+          </div>
+
+          <div id="grafico-bandos"></div>
+
+          <script type="text/javascript">
+           vegaEmbed('#grafico-bandos', 'grafico_dicografias.json', { actions: false })
+              .catch(console.error);
+          </script>
+
+          <div class="reading-col" style="margin-top:36px;">
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--yellow); margin:0 0 12px;">
+              La corona tiene nuevo rey
+            </h3>
+            <p>Pero, si retrocedemos un poco más en el tiempo, descubrimos que Damon Albarn comenzó a tomar la delantera mucho antes de lo que podría parecer.</p>
+
+            <p>En 2009, mientras los Gallagher ponían fin a Oasis tras años de desencuentros, Blur publicó tres álbumes en vivo. En tanto, con la llegada de la nueva década, Gorillaz acaparó nuevamente la atención con dos lanzamientos que terminarían convirtiéndose en piezas emblemáticas de su discografía: <em>Plastic Beach</em> y <em>The Fall</em>.</p>
+
+            <p>Esto nos lleva a hacernos la pregunta: ¿podría la ruptura entre los hermanos Gallagher haber motivado a Damon Albarn a aprovechar la oportunidad y apoderarse momentáneamente del escenario musical?</p>
+
+            <p>Tal vez se trató solo de una coincidencia. Pero lo que sí queda en evidencia es que, al parecer, el que mejor supo aprovechar el tiempo para hacer música fue el que menos ruido produjo.</p>
+          </div>
+
+          <!-- FOTO QUE SE RASGA EN DIAGONAL AL HACER SCROLL Y SE VUELVE A UNIR AL REGRESAR: imágenes/roto.jpeg -->
+          <div class="ruptura-oasis" id="rupturaOasis" role="img" aria-label="Fotografía de Liam y Noel Gallagher rasgándose en diagonal para representar el quiebre de Oasis">
+            <div class="ruptura-marco-fondo" aria-hidden="true"></div>
+
+            <div class="fragmento-mitad fragmento-mitad--izq">
+              <div class="fragmento-papel fragmento-papel--izq" aria-hidden="true"></div>
+              <img src="imágenes/roto.jpeg" class="fragmento-foto fragmento-foto--izq" alt="Liam Gallagher" data-ruptura-fallback="1" />
+            </div>
+
+            <div class="fragmento-mitad fragmento-mitad--der">
+              <div class="fragmento-papel fragmento-papel--der" aria-hidden="true"></div>
+              <img src="imágenes/roto.jpeg" class="fragmento-foto fragmento-foto--der" alt="Noel Gallagher" data-ruptura-fallback="1" />
+            </div>
+          </div>
+
+          <div class="reading-col" style="margin-top:36px;">
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--yellow); margin:0 0 12px;">
+              Cuando el silencio vale más que la fama
+            </h3>
+            <p>Nadie puede decir que los hermanos Gallagher no supieron jugar con su fama. Al día de hoy, siguen estando vigentes en el mundo mediático y han logrado penetrar profundamente en la cultura popular, con varios singles que alcanzaron el número uno y que se han convertido en himnos de las tres generaciones de jóvenes que siguieron a su formación.</p>
+            
+            <p>Pero haber ganado el sprint no les aseguró el primer lugar en la maratón. Porque la vigencia en la industria musical, a largo plazo, no la sostuvo la actitud de estrella de rock ni la confrontación mediática, sino que lo hizo la reinvención, la constancia productiva y una ética de trabajo que terminó volcando la balanza a favor de Damon Albarn.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. SECCIÓN 4: DE LISTAS DE ÉXITOS A LAS PANTALLAS -->
+      <section id="cultura-popular" class="wf-section wf-section--white">
+        <div class="container">
+          <div class="wf-heading-box">
+            <span class="wf-kicker">Bandas sonoras para toda la vida</span><br />
+            <h2 class="wf-title">De listas de éxitos a las pantallas</h2>
+          </div>
+
+          <div class="reading-col">
+            <p>La rivalidad entre Blur y Oasis quedó inmortalizada en las listas de éxitos de los noventa. Sin embargo, la historia de sus protagonistas no terminó cuando sus bandas dejaron de ocupar el centro de la escena musical. Durante las últimas tres décadas, sus canciones han seguido apareciendo lejos de los escenarios, formando parte de películas, series y videojuegos que las han acercado a nuevas generaciones.</p>
+
+            <p>Para descubrir quién ha conseguido llegar más lejos, reunimos 411 registros de canciones de los distintos proyectos de Damon Albarn y los hermanos Gallagher que han aparecido en estos tres formatos. Y aunque los músicos de Mánchester tienen más bandas y proyectos a su nombre, los números cuentan otra historia: Albarn acumula 241 apariciones, mientras que los Gallagher suman 170.</p>
+
+            <p>Pero ¿se mantiene la ventaja del líder de Blur en todos los terrenos? ¿O hay algún espacio de la cultura popular donde los hermanos Gallagher consiguen darle vuelta el marcador?</p>
+          </div>
+
+          <!-- Gráfico cultura popular en Altair -->
+          <div id="grafico-cultura-popular"></div>
+
+          <script type="text/javascript">
+           vegaEmbed('#grafico-cultura-popular', 'dos_legados_del_britpop.json', { actions: false })
+              .catch(console.error);
+          </script>
+
+          <!-- Gráfico cultura popular 1 -->
+          <div class="chart-plate" role="region" aria-label="Gráfico cultura popular 1">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Dos legados del Britpop: música en series, películas y videojuegos</h3>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="chart-svg-wrap" id="popChartContainer"></div>
+              <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap; margin-top:12px; font-size:0.82rem; font-weight:700;">
+                <span style="display:inline-flex; align-items:center; gap:8px;">
+                  <span style="width:16px; height:16px; background:var(--yellow); border:2px solid var(--black); display:inline-block;"></span>
+                  Damon Albarn (241 apariciones)
+                </span>
+                <span style="display:inline-flex; align-items:center; gap:8px;">
+                  <span style="width:16px; height:16px; background:var(--navy); border:2px solid var(--black); display:inline-block;"></span>
+                  Los Gallagher (170 apariciones)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reading-col" style="margin-top:32px;">
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--navy); margin-bottom:10px;">
+              Conquistando los videojuegos
+            </h3>
+            <p>Si hay un terreno donde Damon Albarn juega con ventaja, ese es el de los videojuegos. Sus proyectos acumulan 86 apariciones, casi el triple de las que reúnen los Gallagher. Buena parte de esta diferencia tiene nombre propio: <em>Gorillaz</em>. </p>
+
+            <p>La banda virtual que Albarn creó junto al dibujante Jamie Hewlett expandió su universo de personajes animados mucho más allá de la música. Esta identidad le ha permitido alcanzar una presencia más diversa y transversal en la industria de los videojuegos: sus canciones pueden acompañar una carrera, un partido de fútbol, una escena narrativa o una sesión de baile. Así, su repertorio ha llegado a títulos como <em>FIFA</em> y <em>Fortnite</em>, entre muchos otros.</p>
+
+            <p>Los Gallagher, en cambio, mantienen una relación más estrecha con la tradición del videojuego musical. Su repertorio, marcado por melodías reconocibles y guitarras protagonistas, encaja especialmente bien en juegos donde el desafío consiste en reproducir o interpretar canciones. Es por ello que no es una sorpresa encontrarlos en <em>Guitar Hero</em>, <em>Rock Band</em> y <em>Rocksmith</em>.</p>
+            
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--navy); margin:24px 0 10px;">
+              Distintos repertorios, mismas historias
+            </h3>
+            <p>En la televisión, la competencia se estrecha. Albarn vuelve a quedarse con el primer puesto, aunque esta vez por una diferencia mucho menor: sus proyectos suman 129 apariciones, frente a las 110 de los hermanos de Mánchester.</p>
+          
+            <p>Albarn vuelve a destacar por la diversidad de sus proyectos. Sus canciones aparecen en dramas y comedias sobre la adolescencia, pero también en programas de entretenimiento, animación y ciencia ficción. Los Gallagher, por su parte, tienen una presencia más marcada en dramas y series de corte social, policial y de misterio. Un reflejo bastante fiel de Londres y Mánchester ¿no?</p>
+
+            <p><em>My Mad Fat Diary</em>, <em>Daria</em>, <em>Top Gear</em> y <em>Shameless</em> son algunas de las series donde más frecuentemente ambos bandos se han encontrado, coincidiendo incluso dentro de los mismos episodios. Al parecer, no importa demasiado si se trata de una persecución, un romance o una crisis adolescente: siempre hay espacio para un poco de britpop.</p>
+          </div>
+
+          <!-- Espacio para collage de series: imágenes/collage.jpeg -->
+          <div class="collage-frame">
+            <img src="imágenes/collage.jpeg" alt="Collage de series con música del Britpop" data-collage-fallback="1" />
+          </div>
+
+          <div class="reading-col" style="margin-top:32px;">
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--navy); margin:24px 0 10px;">
+              Proyectos hechos películas
+            </h3>
+            <p>Aunque no es precisamente una goleada, después de dos rondas a favor de Albarn, los Gallagher finalmente logran imponerse sumando 29 apariciones en el cine, tres más que el londinense.</p>
+            
+            <p>Con apariciones mucho más concentradas en su repertorio de Oasis, los hermanos de Mánchester encuentran en <em>Supersonic</em> (2016) su principal vitrina: el documental sobre la banda reúne 14 canciones de su catálogo. Fuera de esa producción, su música aparece principalmente en dramas, romances y relatos juveniles, donde canciones como  «Wonderwall»y «Stop Crying Your Heart Out» aportan una dimensión emocional y evocan cierta nostalgia generacional.</p>
+
+            <p>Albarn, en cambio, juega en una cancha bastante más amplia. Sus canciones aparecen en películas de distintos géneros y épocas, desde <em>Trainspotting</em> (1996), donde coinciden «Sing», de Blur, y «Closet Romantic», de su carrera solista, hasta producciones más recientes como <em>All of Us Strangers</em> (2023) y <em>Aftersun</em> (2022). A esto se suma Gorillaz, cuyo repertorio ha llegado a comedias, películas de acción y ciencia ficción, con títulos como <em>Trolls</em> (2016), <em>The Karate Kid</em> (2010) y <em>Cloverfield</em> (2008).</p>
+
+            <p>Pero ¿en qué parte del mundo se sigue escuchando a estos británicos? Al mirar los países donde se ambientan las películas y series que incluyen sus canciones, Estados Unidos se queda con el primer lugar, seguido por Reino Unido. Parece que el britpop no necesitó pasaporte para cruzar el Atlántico y terminar musicalizando historias al otro lado del mundo. Después de todo, la rivalidad nació en Inglaterra, pero su banda sonora terminó viajando bastante más lejos.</p>
+          </div>
+
+          <!-- Podio países con mayor presencia: imágenes/uk.jpeg, imágenes/usa.jpeg, imágenes/canada.jpeg -->
+          <section class="podium-container">
+            <div class="podium">
+              <div class="podium-item second">
+                <div class="flag"><img src="imágenes/uk.jpeg" alt="Reino Unido" data-flag="uk" /></div>
+                <div class="works">160 <span>obras</span></div>
+                <div class="podium-block"><span class="position">2</span></div>
+              </div>
+
+              <div class="podium-item first">
+                <div class="flag"><img src="imágenes/usa.jpeg" alt="Estados Unidos" data-flag="usa" /></div>
+                <div class="works">216 <span>obras</span></div>
+                <div class="podium-block"><span class="position">1</span></div>
+              </div>
+
+              <div class="podium-item third">
+                <div class="flag"><img src="imágenes/canada.jpeg" alt="Canadá" data-flag="canada" /></div>
+                <div class="works">16 <span>obras</span></div>
+                <div class="podium-block"><span class="position">3</span></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="reading-col" style="margin-top:32px;">
+            <h3 style="font-family:var(--font-display); font-weight:900; text-transform:uppercase; color:var(--navy); margin:24px 0 10px;">
+              ¿Y lo más sonado en cada producto cultural?
+            </h3>
+            <p>Si hasta ahora la competencia parecía bastante reñida, hay una canción que no ha tenido demasiados problemas para imponerse. Song 2, de Blur, ocupa el primer lugar en las tres categorías. El clásico de los noventa parece haber encontrado la fórmula para sobrevivir al paso del tiempo y aparecer prácticamente en cualquier pantalla.</p>
+          </div>
+
+          <!-- Disco único de vinilo: Song 2 -->
+          <div class="vinyl-showcase-single" id="vinylShowcase" role="region" aria-label="Disco de Song 2, la canción más sonada en videojuegos, series y cine">
+            <article class="vinyl-card">
+              <div class="vinyl-card-top">
+                <span class="vinyl-format">Song 2 · Blur</span>
+                <span class="vinyl-rank">#1 en las 3 categorías</span>
+              </div>
+
+              <div class="vinyl-stage">
+                <div class="vinyl-stage-inner">
+                  <div class="vinyl-sleeve">
+                    <div class="vinyl-sleeve-sticker" aria-hidden="true">
+                      <span class="vinyl-sleeve-band">Blur</span>
+                      <span class="vinyl-sleeve-track">Song 2</span>
+                    </div>
+                    <img
+                      class="vinyl-sleeve-img"
+                      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8-9BkbqxmID2lSF9j6BYS4HNiB0JTbFQr_RwacVbUjCyhN0EUKx1wtp0&amp;s=10"
+                      alt="Fotografía de portada de Song 2 de Blur"
+                      referrerpolicy="no-referrer"
+                      data-hide-on-error="1"
+                    />
+                  </div>
+                  <div class="vinyl-disc-wrap" aria-hidden="true">
+                    <svg class="vinyl-disc" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="80" cy="80" r="78" fill="#121318" stroke="#000" stroke-width="3" />
+                      <circle cx="80" cy="80" r="68" fill="none" stroke="#2D303A" stroke-width="1" />
+                      <circle cx="80" cy="80" r="59" fill="none" stroke="#2D303A" stroke-width="1" />
+                      <circle cx="80" cy="80" r="50" fill="none" stroke="#2D303A" stroke-width="1" />
+                      <circle cx="80" cy="80" r="41" fill="none" stroke="#2D303A" stroke-width="1" />
+                      <path d="M26 44 A66 66 0 0 1 62 20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" stroke-linecap="round" />
+                      <path d="M134 116 A66 66 0 0 1 98 140" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="5" stroke-linecap="round" />
+                      <circle cx="80" cy="80" r="30" fill="#FFE241" stroke="#000" stroke-width="2.5" />
+                      <text x="80" y="70" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="9" font-weight="900" fill="#000">BLUR</text>
+                      <text x="80" y="96" text-anchor="middle" font-family="Courier Prime, monospace" font-size="8" font-weight="700" fill="#000">SONG 2</text>
+                      <circle cx="80" cy="80" r="5.5" fill="#F5F2EA" stroke="#000" stroke-width="2" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vinyl-meta">
+                <ul class="vinyl-breakdown-list">
+                  <li class="vinyl-breakdown-item">
+                    <span class="vinyl-breakdown-cat">Videojuegos</span>
+                    <span class="vinyl-breakdown-val tabular">24 apariciones</span>
+                  </li>
+                  <li class="vinyl-breakdown-item">
+                    <span class="vinyl-breakdown-cat">Series</span>
+                    <span class="vinyl-breakdown-val tabular">19 apariciones</span>
+                  </li>
+                  <li class="vinyl-breakdown-item">
+                    <span class="vinyl-breakdown-cat">Cine</span>
+                    <span class="vinyl-breakdown-val vinyl-breakdown-val--tie tabular">Comparte el #1 en un triple empate junto a Feel Good Inc. (Gorillaz) y Don't Look Back in Anger (Oasis), con 3 apariciones cada una</span>
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. SECCIÓN 5: GIRAS -->
+      <section id="tercera-base" class="wf-section wf-section--yellow">
+        <div class="container">
+          <div class="wf-heading-box">
+            <span class="wf-kicker">Giras mundiales</span><br />
+            <h2 class="wf-title">El rastro sobre el escenario</h2>
+          </div>
+
+          <div class="reading-col">
+            <p>Habiendo hecho un repaso por la discografía y el impacto cultural de nuestros protagonistas, los escenarios no pueden quedar de lado.  Teniendo en cuenta la diversidad de proyectos que desarrollaron tanto los hermanos Gallagher como Damon Albarn, quisimos recopilar aquellas giras que los han llevado a visitar países de al menos tres de los cinco continentes, yendo un paso más allá de las presentaciones locales o tours por Norteamérica.</p>
+          </div>
+
+          <div class="chart-plate" role="region" aria-label="Gráfico tercera base de datos: conciertos por banda o proyecto">
+            <div class="chart-header">
+              <div>
+                <h3 class="chart-title">Sobre la carretera: cantidad de conciertos por banda o proyecto (1991–2027)</h3>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="flourish-embed flourish-bubble-chart" data-src="visualisation/31064780">
+                <noscript>
+                  <img src="https://public.flourish.studio/visualisation/31064780/thumbnail" width="100%" alt="bubble-chart visualization" />
+                </noscript>
+              </div>
+              <div class="flourish-fallback" data-for="visualisation/31064780">
+                <a href="https://public.flourish.studio/visualisation/31064780/visualisation.json?ref=embed-script">
+                  https://public.flourish.studio/visualisation/31064780/visualisation.json?ref=embed-script
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="reading-col">
+            <p>Con nuestro mapa definido, logramos contabilizar 35 giras,  donde la diferencia entre los Gallagher y Albarn vuelve a ser mínima: los hombres de Manchester realizaron 17 tours, mientras que el londinense 18.</p>
+
+            <p>Sin embargo, al poner la lupa sobre los más de 2.500 conciertos y presentaciones que reunimos, el panorama cambia. Los Gallagher acumulan 1.656 actuaciones, casi el doble de las 918 de Albarn. Una ventaja considerable que, a primera vista, parece dejar poco espacio para la discusión.</p>
+
+            <p>Pero <em>¿qué ocurre si separamos las trayectorias de los hermanos?</em> Aunque juntos superan ampliamente al músico de Blur, cerca de la mitad de sus presentaciones corresponden a Oasis, cuando ambos compartían banda y escenario. Al dejar atrás esa etapa, sus carreras solistas reúnen poco más de 820 conciertos entre los dos, una cifra inferior a la que Albarn alcanza por su cuenta.</p>
+
+            <p>Después de tantos años de peleas, insultos y desencuentros, <em>parece que Liam y Noel se necesitaban más de lo que estaban dispuestos a reconocer</em>. Quizás el mayor acierto de Albarn fue no incluir a su hermana Jessica en ninguna banda.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 9. SECCIÓN 6: FINAL + VOTACIÓN LOCAL -->
+      <section id="final" class="wf-section wf-section--paper">
+        <div class="container">
+          <div class="wf-heading-box">
+            <span class="wf-kicker">Entonces...</span><br />
+            <h2 class="wf-title">¿Esto es todo?</h2>
+          </div>
+
+          <div class="pull-quote-strip">
+            <svg width="38" height="30" viewBox="0 0 40 30" fill="none" style="flex-shrink:0;" aria-hidden="true">
+              <path d="M2 2h14v16L8 28H2l6-10H2V2zm20 0h14v16l-8 10h-6l6-10h-6V2z" fill="#000000" />
+              <path d="M5 5h8v10l-4 7H6l4-7H5V5zm20 0h8v10l-4 7h-3l4-7h-5V5z" fill="#FFE241" />
+            </svg>
+            <div>
+              <div style="font-family:var(--font-display); font-weight:900; font-size:1.1rem; color:var(--navy);">
+                “Creo que podemos decir oficialmente que Oasis ganó la batalla, la guerra, la campaña, todo.”
+              </div>
+              <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:6px;">
+                Damon Albarn en 2025 sobre la Batalla del Britpop. Fuente: The Sun.
+              </div>
+            </div>
+          </div>
+
+          <div class="reading-col">
+            <p>Pese a que Albarn cedió la victoria al dúo de Mánchester 30 años después de la Batalla del Britpop, podemos concluir que los datos y la evidencia arrojan un resultado bastante diferente. Tal vez se trató de un acto de humildad, o quizás es un reflejo de la madurez propia del paso del tiempo.</p>
+            
+            <p>Lo que no se puede negar es que el londinense logró conquistar diversos ámbitos no sólo de la música, sino que también de la cultura popular, abarcando un amplio abanico de contenidos. Sí, Oasis ganó en fama y en permanencia en el ideario colectivo, pero gracias a Gorillaz el líder de Blur logró mantenerse activo y vigente mucho más allá de la popularidad momentánea que ganó en la década de los 90.</p>
+
+            <p>Quizás ni él ni nosotros logramos verlo a simple vista. <em>Pero siempre estuvo ahí</em>.</p>
+          </div>
+
+          <div style="text-align:center; margin-top:36px;">
+            <div style="font-family:var(--font-display); font-weight:900; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy);">
+              Después de todo lo que leíste, ¿quién crees que ha estado más presente en tu vida?
+            </div>
+            <div class="final-choice-row" role="group" aria-label="Votar quién ha estado más presente en tu vida">
+              <button type="button" class="key-btn key-btn--yellow" data-vote="albarn" id="voteAlbarnBtn">Damon Albarn</button>
+              <button type="button" class="key-btn key-btn--navy" data-vote="gallagher" id="voteGallagherBtn">Los hermanos Gallagher</button>
+            </div>
+
+            <div class="final-verdict-box" id="finalVerdictBox" aria-live="polite">
+              <div class="poll-header">
+                <h3 class="poll-title">Resultado de la votación</h3>
+                <span class="poll-total tabular" id="pollTotal">0 votos registrados</span>
+              </div>
+
+              <div class="poll-bar-track">
+                <div class="poll-bar-seg poll-bar-seg--albarn tabular" id="pollSegAlbarn" style="width:0%"></div>
+                <div class="poll-bar-seg poll-bar-seg--gallagher poll-bar-seg--empty tabular" id="pollSegGallagher" style="width:0%"></div>
+              </div>
+
+              <div class="poll-stats-row tabular">
+                <div class="poll-stat-item">
+                  <span class="poll-swatch poll-swatch--albarn"></span>
+                  <span id="pollStatAlbarn">Damon Albarn: 0% (0 votos)</span>
+                </div>
+                <div class="poll-stat-item">
+                  <span class="poll-swatch poll-swatch--gallagher"></span>
+                  <span id="pollStatGallagher">Los hermanos Gallagher: 0% (0 votos)</span>
+                </div>
+              </div>
+
+              <p class="poll-status-note" id="pollStatusNote">
+                Elige una opción arriba para emitir tu voto único y definitivo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-credit-main">Un proyecto de Kasandra Bustos y Catalina Escobar</div>
+        <div class="footer-credit-sub">Narración Gráfica de No Ficción 2026</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://public.flourish.studio/resources/embed.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

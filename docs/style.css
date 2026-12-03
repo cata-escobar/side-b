@@ -75,6 +75,8 @@ a { color: inherit; }
 .reading-col p {
   margin: 0 0 1.35em;
   font-size: 1rem;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .reading-col p:last-child { margin-bottom: 0; }
@@ -147,18 +149,6 @@ a { color: inherit; }
 .top-nav a.is-active {
   background: var(--yellow);
   transform: translate(-1px, -1px);
-}
-
-.top-nav a.nav-link--tours {
-  background: var(--yellow);
-  color: var(--black);
-  font-weight: 900;
-}
-
-.top-nav a.nav-link--tours:hover,
-.top-nav a.nav-link--tours.is-active {
-  background: var(--navy);
-  color: var(--yellow);
 }
 
 @media (max-width: 920px) {
@@ -1126,22 +1116,39 @@ a { color: inherit; }
 .wide-arrow--next { right: 8px; }
 
 /* ========================================= Estilos para el gráfico Altair ========================================= */
-#grafico-bandos {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin: 2rem 0;
-}
-
-#vg-tooltip-element {
-  font-family: 'Courier Prime', monospace !important;
-}
-
+#grafico-bandos,
 #grafico-cultura-popular {
   width: 100%;
+  display: block;
+  margin: 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+#grafico-bandos > .vega-embed,
+#grafico-cultura-popular > .vega-embed {
+  display: inline-block;
+  text-align: left;
+}
+
+#grafico-bandos:empty,
+#grafico-cultura-popular:empty {
   display: flex;
   justify-content: center;
-  margin: 2rem 0;
+  min-height: 150px;
+  align-items: center;
+  border: 2px dashed var(--black);
+  background: var(--paper-alt);
+  padding: 20px;
+  text-align: center;
+}
+
+#grafico-bandos:empty::before,
+#grafico-cultura-popular:empty::before {
+  content: "Gráfico interactivo Altair (esperando archivo JSON local)";
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--ink-muted);
 }
 
 #vg-tooltip-element {
@@ -1150,7 +1157,8 @@ a { color: inherit; }
 
 /* ================= 7. CHART PLATES ================= */
 .chart-plate {
-  margin: 36px 36px;
+  position: relative;
+  margin: 44px 36px;
   background: var(--white);
   border: 3px solid var(--black);
   box-shadow: 8px 8px 0 var(--black);
@@ -1158,7 +1166,7 @@ a { color: inherit; }
 
 @media (max-width: 640px) {
   .chart-plate {
-    margin: 28px 0;
+    margin: 34px 0;
   }
 }
 
@@ -1599,6 +1607,7 @@ a { color: inherit; }
   margin: 0 auto;
   aspect-ratio: 3 / 2;
   object-fit: cover;
+  background: var(--white);
   border: 2px solid var(--black);
   box-shadow: 4px 4px 0 var(--black);
 }
@@ -2077,5 +2086,1246 @@ body.is-ticket-locked .site-shell {
   }
   .vip-ticket-meta {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ================= 11. CARRUSEL ROLLO DE PELÍCULA 35 MM ================= */
+.film-roll-showcase {
+  max-width: 1020px;
+  margin: 30px auto 12px;
+}
+
+.film-roll-stage {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+/* Carrete amarillo fijo a la izquierda */
+.film-canister {
+  flex: 0 0 92px;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  filter: drop-shadow(5px 6px 0 rgba(0, 0, 0, 0.28));
+}
+
+.film-canister-cap {
+  width: 96px;
+  height: 15px;
+  background: linear-gradient(90deg, #1b1b1e 0%, #52535a 26%, #232428 62%, #0e0e11 100%);
+  border: 2.5px solid var(--black);
+  border-radius: 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.film-canister-cap--top {
+  border-radius: 7px 7px 3px 3px;
+}
+
+.film-canister-cap--bottom {
+  border-radius: 3px 3px 6px 6px;
+}
+
+.film-canister-body {
+  width: 88px;
+  height: 258px;
+  background: linear-gradient(
+    90deg,
+    #ca8d12 0%,
+    #ffe241 24%,
+    #fff18a 42%,
+    #f2b929 70%,
+    #a8710c 100%
+  );
+  border-left: 2.5px solid var(--black);
+  border-right: 2.5px solid var(--black);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.film-canister-stripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  background: linear-gradient(90deg, #25262b 0%, #111216 65%, #070709 100%);
+  border-left: 2px solid var(--black);
+}
+
+.film-canister-lip {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  right: -2px;
+  width: 7px;
+  background: #0a0a0c;
+  border-left: 1px solid #3c3d45;
+}
+
+.film-canister-code {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--black);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg) translateX(8px);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.film-canister-spool {
+  width: 34px;
+  height: 16px;
+  background: linear-gradient(90deg, #1d1e22 0%, #5b5c64 34%, #15161a 82%);
+  border: 2.5px solid var(--black);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+}
+
+/* Ventana y cinta perforada móvil en rojo Side-B */
+.film-strip-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: -4px;
+  overflow: hidden;
+  border-top: 3px solid var(--black);
+  border-right: 3px solid var(--black);
+  border-bottom: 3px solid var(--black);
+  background: var(--red);
+  box-shadow: 6px 6px 0 var(--black);
+  position: relative;
+  z-index: 2;
+}
+
+.film-strip-track {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: max-content;
+  padding: 32px 18px 30px;
+  background: linear-gradient(180deg, var(--red) 0%, #a3191e 50%, var(--red) 100%);
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.film-strip-track::before,
+.film-strip-track::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 26px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='22' viewBox='0 0 26 22'%3E%3Crect x='6' y='5' width='14' height='12' rx='2.2' fill='%23FFFFFF' stroke='%23000000' stroke-width='1.4'/%3E%3C/svg%3E");
+}
+
+.film-strip-track::before {
+  top: 4px;
+}
+
+.film-strip-track::after {
+  bottom: 4px;
+}
+
+.film-frame {
+  flex: 0 0 278px;
+  margin: 0;
+  background: var(--ink);
+  border: 2px solid var(--black);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.film-frame-pic {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--ink);
+  overflow: hidden;
+  border-bottom: 2px solid var(--black);
+}
+
+.film-frame-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.film-frame:hover .film-frame-pic img {
+  transform: scale(1.03);
+}
+
+.film-frame-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+.film-frame-title {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.film-frame-year {
+  flex-shrink: 0;
+  color: var(--yellow);
+  font-weight: 700;
+}
+
+/* Controles opcionales del rollo */
+.film-roll-controls {
+  margin-top: 14px;
+  padding-left: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.film-roll-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.film-ctrl-btn {
+  appearance: none;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: var(--white);
+  color: var(--black);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.film-ctrl-btn:hover {
+  background: var(--yellow);
+}
+
+.film-ctrl-btn--toggle[aria-pressed='true'] {
+  background: var(--navy);
+  color: var(--yellow);
+}
+
+.film-ctrl-btn:focus-visible,
+.film-dot-btn:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.film-roll-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.film-dot-btn {
+  width: 24px;
+  height: 10px;
+  padding: 0;
+  border: 2px solid var(--black);
+  background: var(--paper-alt);
+  transition: background-color 160ms ease, width 160ms ease;
+}
+
+.film-dot-btn.is-active {
+  width: 34px;
+  background: var(--yellow);
+}
+
+.film-roll-counter {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  .film-canister {
+    flex: 0 0 68px;
+  }
+  .film-canister-cap {
+    width: 72px;
+    height: 12px;
+  }
+  .film-canister-body {
+    width: 66px;
+    height: 224px;
+  }
+  .film-canister-stripe {
+    width: 17px;
+  }
+  .film-canister-code {
+    font-size: 0.58rem;
+  }
+  .film-canister-spool {
+    width: 26px;
+    height: 13px;
+  }
+  .film-frame {
+    flex: 0 0 236px;
+  }
+  .film-roll-controls {
+    padding-left: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .film-canister {
+    flex: 0 0 54px;
+  }
+  .film-canister-cap {
+    width: 58px;
+    height: 11px;
+  }
+  .film-canister-body {
+    width: 52px;
+    height: 204px;
+  }
+  .film-canister-stripe {
+    width: 14px;
+  }
+  .film-canister-code {
+    display: none;
+  }
+  .film-frame {
+    flex: 0 0 212px;
+  }
+  .film-strip-track {
+    gap: 12px;
+    padding: 28px 12px 26px;
+  }
+  .film-ctrl-btn {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-strip-track {
+    transition: none;
+  }
+  .film-frame-pic img {
+    transition: none;
+  }
+}
+
+/* ================= CORONACIÓN LONDINENSE DAMON ALBARN ================= */
+.damon-crown-stage {
+  position: relative;
+  max-width: 1020px;
+  margin: 38px auto 8px;
+  padding: 20px 12px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(28px) scale(0.96);
+  transition:
+    opacity 820ms var(--ease),
+    transform 920ms var(--ease);
+}
+
+.damon-crown-stage.is-crowned {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.damon-london-rays {
+  position: absolute;
+  inset: -18px -24px;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse 56% 54% at 50% 48%,
+    #000 18%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 56% 54% at 50% 48%,
+    #000 18%,
+    rgba(0, 0, 0, 0.45) 55%,
+    transparent 82%
+  );
+}
+
+.damon-london-rays svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.damon-confetti-canvas {
+  position: absolute;
+  inset: -96px -90px;
+  width: calc(100% + 180px);
+  height: calc(100% + 192px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.damon-vinyl-fan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.damon-vinyl-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(136px, 16.5vw, 184px);
+  height: clamp(136px, 16.5vw, 184px);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35);
+  transition:
+    transform 860ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 420ms ease;
+  will-change: transform, opacity;
+}
+
+.damon-vinyl-slot--lt { transition-delay: 90ms; }
+.damon-vinyl-slot--lb { transition-delay: 190ms; }
+.damon-vinyl-slot--rt { transition-delay: 120ms; }
+.damon-vinyl-slot--rb { transition-delay: 220ms; }
+
+.damon-crown-stage.is-crowned .damon-vinyl-slot {
+  opacity: 1;
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-slot--lt {
+  transform: translate(calc(-50% - clamp(175px, 27vw, 315px)), calc(-50% - clamp(48px, 6.5vw, 78px))) scale(1);
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-slot--lb {
+  transform: translate(calc(-50% - clamp(165px, 25vw, 290px)), calc(-50% + clamp(50px, 7vw, 82px))) scale(0.92);
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-slot--rt {
+  transform: translate(calc(-50% + clamp(175px, 27vw, 315px)), calc(-50% - clamp(48px, 6.5vw, 78px))) scale(1);
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-slot--rb {
+  transform: translate(calc(-50% + clamp(165px, 25vw, 290px)), calc(-50% + clamp(50px, 7vw, 82px))) scale(0.92);
+}
+
+.damon-vinyl-disc {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-disc--cw {
+  animation: damonSpinCW 7.5s linear infinite;
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-disc--cw-slow {
+  animation: damonSpinCW 9.5s linear infinite;
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-disc--ccw {
+  animation: damonSpinCCW 7.5s linear infinite;
+}
+
+.damon-crown-stage.is-crowned .damon-vinyl-disc--ccw-slow {
+  animation: damonSpinCCW 9.5s linear infinite;
+}
+
+@keyframes damonSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes damonSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.damon-crown-art {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 720px);
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.damon-crown-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: none;
+  box-shadow: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 44% 50% at 50% 50%,
+    #000 76%,
+    rgba(0, 0, 0, 0.75) 89%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 44% 50% at 50% 50%,
+    #000 76%,
+    rgba(0, 0, 0, 0.75) 89%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 640px) {
+  .damon-crown-stage {
+    margin: 28px auto 4px;
+    padding: 18px 0 22px;
+  }
+  .damon-confetti-canvas {
+    inset: -44px -16px;
+    width: calc(100% + 32px);
+    height: calc(100% + 88px);
+  }
+  .damon-vinyl-slot {
+    width: 96px;
+    height: 96px;
+  }
+  .damon-crown-stage.is-crowned .damon-vinyl-slot--lt {
+    transform: translate(calc(-50% - 126px), calc(-50% - 42px)) scale(0.95);
+  }
+  .damon-crown-stage.is-crowned .damon-vinyl-slot--lb {
+    transform: translate(calc(-50% - 118px), calc(-50% + 44px)) scale(0.9);
+  }
+  .damon-crown-stage.is-crowned .damon-vinyl-slot--rt {
+    transform: translate(calc(-50% + 126px), calc(-50% - 42px)) scale(0.95);
+  }
+  .damon-crown-stage.is-crowned .damon-vinyl-slot--rb {
+    transform: translate(calc(-50% + 118px), calc(-50% + 44px)) scale(0.9);
+  }
+}
+
+/* ================= TELEVISOR CRT 90s DESPEDIDA ================= */
+.farewell-tv-wrap {
+  max-width: 600px;
+  margin: 34px auto 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(34px) scale(0.92);
+  transition:
+    opacity 720ms var(--ease),
+    transform 840ms var(--ease);
+  will-change: opacity, transform;
+}
+
+.farewell-tv-wrap.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tv-antennas {
+  line-height: 0;
+  margin-bottom: -3px;
+  position: relative;
+  z-index: 1;
+}
+
+.tv-cabinet {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: linear-gradient(180deg, #E2DFD7 0%, #C7C4BC 100%);
+  border: 3px solid var(--black);
+  border-radius: 24px;
+  box-shadow: 10px 10px 0 var(--navy);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.tv-crt-bezel {
+  background: var(--black);
+  border: 4px solid #353842;
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.tv-crt-screen {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #000000;
+  background: #121318;
+}
+
+.farewell-gif-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tv-crt-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0 1px,
+      rgba(0, 0, 0, 0.14) 1px 3px
+    ),
+    radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.12), transparent 55%);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.42);
+}
+
+.tv-controls-panel {
+  background: rgba(148, 150, 165, 0.28);
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tv-power-led {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid var(--black);
+  box-shadow: 0 0 6px rgba(192, 33, 38, 0.75);
+}
+
+.tv-dial {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--black);
+  box-shadow: 2px 3px 0 var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-dial--yellow {
+  background: var(--yellow);
+  transform: rotate(-28deg);
+}
+
+.tv-dial--navy {
+  background: var(--navy);
+  transform: rotate(34deg);
+}
+
+.tv-dial-knob {
+  width: 6px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+}
+
+.tv-speaker-grille {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 2px 4px;
+}
+
+.tv-speaker-grille span {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--black);
+}
+
+.tv-feet {
+  width: 72%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+
+.tv-feet span {
+  display: block;
+  width: 44px;
+  height: 10px;
+  background: var(--black);
+  border-radius: 0 0 6px 6px;
+}
+
+@media (max-width: 640px) {
+  .farewell-tv-wrap {
+    margin: 26px auto 4px;
+  }
+  .tv-cabinet {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 14px;
+  }
+  .tv-controls-panel {
+    flex-direction: row;
+    padding: 10px 14px;
+    justify-content: space-around;
+  }
+  .tv-speaker-grille {
+    width: 66px;
+  }
+}
+
+/* ================= REACCIÓN EMERGENTE AL VOTAR ================= */
+.vote-reaction-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.vote-reaction-stage.is-showing,
+.vote-reaction-stage.is-leaving {
+  visibility: visible;
+}
+
+.vote-reaction-card {
+  pointer-events: auto;
+  padding: 12px;
+  background: var(--white);
+  border: 4px solid var(--black);
+  box-shadow: 12px 12px 0 var(--black);
+  max-width: min(86vw, 390px);
+  width: 100%;
+  opacity: 0;
+  transform: translateY(42px) scale(0.38) rotate(-6deg);
+  transition:
+    opacity 240ms ease,
+    transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.vote-reaction-card.is-albarn {
+  background: var(--yellow);
+}
+
+.vote-reaction-card.is-gallagher {
+  background: var(--navy);
+}
+
+.vote-reaction-stage.is-showing .vote-reaction-card {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(-2deg);
+}
+
+.vote-reaction-stage.is-showing .vote-reaction-card.is-gallagher {
+  transform: translateY(0) scale(1) rotate(2deg);
+}
+
+.vote-reaction-stage.is-leaving .vote-reaction-card {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.74) rotate(4deg);
+  transition:
+    opacity 360ms ease,
+    transform 360ms ease;
+}
+
+.vote-reaction-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid var(--black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .damon-crown-stage,
+  .damon-vinyl-slot,
+  .farewell-tv-wrap {
+    opacity: 1;
+    transition: none;
+  }
+  .damon-crown-stage,
+  .farewell-tv-wrap {
+    transform: none;
+  }
+  .damon-crown-stage .damon-vinyl-disc {
+    animation: none !important;
+  }
+  .vote-reaction-card {
+    transition: opacity 150ms ease;
+    transform: none !important;
+  }
+}
+
+/* ================= GIF GORILLAZ EN FORTNITE CON CINTAS ================= */
+.fortnite-gif-frame {
+  position: relative;
+  max-width: 560px;
+  margin: 36px auto;
+  padding: 0 22px;
+}
+
+.fortnite-gif-card {
+  position: relative;
+  z-index: 2;
+  background: var(--white);
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0 var(--black);
+  overflow: hidden;
+}
+
+.fortnite-gif-media {
+  padding: 14px 14px 12px;
+  background: var(--white);
+}
+
+.fortnite-gif-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 2px solid var(--black);
+}
+
+.fortnite-gif-caption {
+  padding: 11px 16px;
+  border-top: 2px solid var(--black);
+  background: var(--paper-alt);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: center;
+}
+
+.fortnite-gif-caption em {
+  font-style: italic;
+  color: var(--navy);
+}
+
+.fortnite-tape {
+  position: absolute;
+  width: 158px;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 626 / 417;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.28));
+}
+
+.fortnite-tape--tl {
+  top: -34px;
+  left: -18px;
+  transform: rotate(-32deg);
+}
+
+.fortnite-tape--br {
+  bottom: -24px;
+  right: -18px;
+  transform: rotate(-28deg) scaleX(-1);
+}
+
+@media (max-width: 640px) {
+  .fortnite-gif-frame {
+    margin: 30px auto;
+    padding: 0 12px;
+  }
+  .fortnite-gif-media {
+    padding: 10px 10px 8px;
+  }
+  .fortnite-tape {
+    width: 118px;
+  }
+  .fortnite-tape--tl {
+    top: -24px;
+    left: -10px;
+  }
+  .fortnite-tape--br {
+    bottom: -18px;
+    right: -10px;
+  }
+}
+
+/* ================= ESCENA VIDEOCLIP SONG 2 (1997) + WOOHOO ================= */
+.song2-room-stage {
+  position: relative;
+  max-width: 1040px;
+  margin: 40px auto 14px;
+  padding: 28px 18px 30px;
+  display: grid;
+  grid-template-columns: minmax(145px, 1fr) minmax(320px, 540px) minmax(155px, 1fr);
+  align-items: end;
+  gap: 16px;
+  isolation: isolate;
+}
+
+.song2-room-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 3px solid var(--black);
+  box-shadow: 8px 8px 0 var(--black);
+  overflow: hidden;
+  background: #2C0B0E;
+}
+
+.song2-wallpaper {
+  position: absolute;
+  inset: 0 0 58px 0;
+  background-color: #4D1418;
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(210, 178, 128, 0.24) 0 8px, rgba(162, 34, 38, 0.38) 9px 18px, transparent 19px),
+    radial-gradient(circle at 0 0, rgba(210, 178, 128, 0.2) 0 6px, rgba(64, 72, 46, 0.34) 7px 14px, transparent 15px),
+    repeating-linear-gradient(45deg, rgba(18, 19, 24, 0.14) 0 6px, transparent 6px 18px);
+  background-size: 48px 48px, 48px 48px, 24px 24px;
+}
+
+.song2-spotlight {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 52% 64% at 50% 42%, rgba(255, 226, 130, 0.28) 0%, rgba(255, 226, 65, 0.08) 46%, rgba(12, 13, 18, 0.62) 100%);
+}
+
+.song2-carpet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  border-top: 3px solid var(--black);
+  background-color: #6B6538;
+  background-image:
+    radial-gradient(circle at 18px 20px, rgba(192, 33, 38, 0.72) 0 7px, rgba(235, 196, 98, 0.35) 8px 11px, transparent 12px),
+    radial-gradient(circle at 46px 42px, rgba(192, 33, 38, 0.68) 0 6px, rgba(235, 196, 98, 0.3) 7px 10px, transparent 11px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, transparent 45%);
+  background-size: 64px 56px, 64px 56px, 100% 100%;
+}
+
+.song2-prop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.song2-prop-svg {
+  width: 100%;
+  max-width: 215px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, 0.45));
+}
+
+.song2-room-stage .vinyl-showcase-single {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* Grito icónico WOOHOO en amarillo */
+.song2-woohoo-burst {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.4) rotate(-8deg);
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.song2-woohoo-text {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(2.4rem, 6vw, 4.1rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--black);
+  paint-order: stroke fill;
+  text-shadow:
+    5px 5px 0 var(--black),
+    9px 9px 0 var(--red);
+  white-space: nowrap;
+}
+
+.song2-woohoo-burst.is-shouting {
+  animation: song2WoohooPop 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes song2WoohooPop {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(26px) scale(0.32) rotate(-10deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-10px) scale(1.16) rotate(-3deg);
+  }
+  28% {
+    transform: translateX(-48%) translateY(-6px) scale(1.04) rotate(2deg);
+  }
+  38% {
+    transform: translateX(-52%) translateY(-8px) scale(1.08) rotate(-2deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-6px) scale(1.04) rotate(-2deg);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-12px) scale(1.02) rotate(-1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-34px) scale(0.88) rotate(3deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .song2-room-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "card card"
+      "left right";
+    padding: 22px 16px 24px;
+    gap: 18px 12px;
+  }
+  .song2-room-stage .vinyl-showcase-single {
+    grid-area: card;
+  }
+  .song2-prop--left {
+    grid-area: left;
+  }
+  .song2-prop--right {
+    grid-area: right;
+  }
+  .song2-prop-svg {
+    max-width: 168px;
+  }
+}
+
+@media (max-width: 520px) {
+  .song2-room-stage {
+    padding: 18px 12px 20px;
+  }
+  .song2-prop-svg {
+    max-width: 138px;
+  }
+  .song2-woohoo-burst {
+    top: -26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .song2-woohoo-burst,
+  .song2-woohoo-burst.is-shouting {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ================= CINTAS EN ESQUINAS DE GRÁFICOS ================= */
+.chart-tape {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 6;
+  filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.28));
+}
+
+.chart-tape--yellow {
+  width: 172px;
+  aspect-ratio: 1 / 1;
+}
+
+.chart-tape--red {
+  width: 146px;
+  aspect-ratio: 626 / 417;
+}
+
+/* Variante 1: Vigencia Flourish (sup-izq / inf-der bien al borde exterior) */
+.chart-tape--yellow.chart-tape--tl.chart-tape--v1 {
+  top: -86px;
+  left: -80px;
+  transform: rotate(-38deg);
+}
+
+.chart-tape--yellow.chart-tape--br.chart-tape--v1 {
+  bottom: -86px;
+  right: -80px;
+  transform: rotate(-28deg) scaleX(-1);
+}
+
+/* Variante 2: Vigencia Altair (sup-der / inf-izq alternada al borde exterior) */
+.chart-tape--yellow.chart-tape--tr.chart-tape--v2 {
+  top: -86px;
+  right: -78px;
+  transform: rotate(34deg) scaleX(-1);
+}
+
+.chart-tape--yellow.chart-tape--bl.chart-tape--v2 {
+  bottom: -86px;
+  left: -78px;
+  transform: rotate(39deg);
+}
+
+/* Variante 3: Pantallas Altair (sup-izq / inf-der con ángulo distinto) */
+.chart-tape--yellow.chart-tape--tl.chart-tape--v3 {
+  top: -84px;
+  left: -76px;
+  transform: rotate(-25deg);
+}
+
+.chart-tape--yellow.chart-tape--br.chart-tape--v3 {
+  bottom: -86px;
+  right: -76px;
+  transform: rotate(-41deg) scaleX(-1);
+}
+
+/* Variante 4: Giras Flourish cinta roja (sup-der / inf-izq alternada al borde exterior) */
+.chart-tape--red.chart-tape--tr.chart-tape--v4 {
+  top: -48px;
+  right: -66px;
+  transform: rotate(33deg) scaleX(-1);
+}
+
+.chart-tape--red.chart-tape--bl.chart-tape--v4 {
+  bottom: -48px;
+  left: -68px;
+  transform: rotate(38deg);
+}
+
+@media (max-width: 640px) {
+  .chart-tape--yellow {
+    width: 120px;
+  }
+  .chart-tape--yellow.chart-tape--tl.chart-tape--v1 {
+    top: -58px;
+    left: -44px;
+  }
+  .chart-tape--yellow.chart-tape--br.chart-tape--v1 {
+    bottom: -58px;
+    right: -44px;
+  }
+  .chart-tape--yellow.chart-tape--tr.chart-tape--v2 {
+    top: -58px;
+    right: -44px;
+  }
+  .chart-tape--yellow.chart-tape--bl.chart-tape--v2 {
+    bottom: -58px;
+    left: -44px;
+  }
+  .chart-tape--yellow.chart-tape--tl.chart-tape--v3 {
+    top: -58px;
+    left: -42px;
+  }
+  .chart-tape--yellow.chart-tape--br.chart-tape--v3 {
+    bottom: -58px;
+    right: -42px;
+  }
+  .chart-tape--red {
+    width: 104px;
+  }
+  .chart-tape--red.chart-tape--tr.chart-tape--v4 {
+    top: -33px;
+    right: -36px;
+  }
+  .chart-tape--red.chart-tape--bl.chart-tape--v4 {
+    bottom: -33px;
+    left: -36px;
+  }
+}
+
+/* ================= BANDERINES UNION JACK EN SECCIÓN FINAL ================= */
+.wf-section--final {
+  padding-top: 0;
+  overflow-x: clip;
+}
+
+.wf-section--final > .container {
+  padding-top: 26px;
+}
+
+.uk-bunting-bar {
+  width: 100%;
+  height: 82px;
+  pointer-events: none;
+  user-select: none;
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 96px 78px;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.16));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='78' viewBox='0 0 96 78'%3E%3Cdefs%3E%3CclipPath id='ukPennantClip'%3E%3Cpolygon points='10,6 86,6 48,72'/%3E%3C/clipPath%3E%3C/defs%3E%3Cpath d='M0,4 Q48,11 96,4' fill='none' stroke='%23000000' stroke-width='2.5'/%3E%3Cg clip-path='url(%23ukPennantClip)'%3E%3Crect x='0' y='0' width='96' height='78' fill='%231E2165'/%3E%3Cline x1='8' y1='-2' x2='88' y2='54' stroke='%23FFFFFF' stroke-width='11'/%3E%3Cline x1='88' y1='-2' x2='8' y2='54' stroke='%23FFFFFF' stroke-width='11'/%3E%3Cline x1='8' y1='-2' x2='88' y2='54' stroke='%23C02126' stroke-width='5'/%3E%3Cline x1='88' y1='-2' x2='8' y2='54' stroke='%23C02126' stroke-width='5'/%3E%3Cline x1='48' y1='0' x2='48' y2='78' stroke='%23FFFFFF' stroke-width='15'/%3E%3Cline x1='0' y1='26' x2='96' y2='26' stroke='%23FFFFFF' stroke-width='15'/%3E%3Cline x1='48' y1='0' x2='48' y2='78' stroke='%23C02126' stroke-width='8.5'/%3E%3Cline x1='0' y1='26' x2='96' y2='26' stroke='%23C02126' stroke-width='8.5'/%3E%3C/g%3E%3Cpolygon points='10,6 86,6 48,72' fill='none' stroke='%23000000' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='10' cy='6' r='2.4' fill='%23000000'/%3E%3Ccircle cx='86' cy='6' r='2.4' fill='%23000000'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 640px) {
+  .uk-bunting-bar {
+    height: 62px;
+    background-size: 72px 58px;
+  }
+  .wf-section--final > .container {
+    padding-top: 20px;
   }
 }
