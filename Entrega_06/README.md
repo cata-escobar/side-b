@@ -18,4 +18,10 @@ Este aspecto nos permitió identificar ciertos detalles y matices que quisimos a
 
 # Autoría
 
-Para esta entrega...
+Para esta entrega nuevamente el trabajo fue colaborativo entre ambas integrantes, utilizando un solo ordenador para subir las actualizaciones de la webstory, mientras que con otro se realizaba diseño y manejo de IA. 
+
+En particular, Kasandra se encargó de modificar sus cronicas y añadir los últimos elementos relacionados. También, realizó la edición y tratamiento de las visualizaciones (no gráficos) y los últimos detalles visuales del sitio web, así como de la redacción de instrucciones hacia Google AI Studio. 
+
+En cuanto a Catalina, estuvo encargada de incrustar los gráficos Altair modificados, realizar cambios manuales y particulares en los códigos y seleccionar las canciones de la playlist. También, terminó de redactar su crónica, así como el épilogo del sitio web. Por último, tomó la labor de revisar el funcionamiento de la web y subir todos los elementos solicitados para esta entrega a Github. 
+
+Cabe destacar, que cada decisión fue tomada en conjunto y, de manera espontánea, nos encargamos de distintas labores en sí. 
